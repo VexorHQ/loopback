@@ -1,0 +1,199 @@
+{
+ "ts": "2026-12-16T16:30:19.692648+00:00",
+ "n": 24,
+ "correct": 17,
+ "cases": [
+  {
+   "query": "people keep getting sent back to the login screen after SAML",
+   "expected": "PB-SSO",
+   "got": "PB-SSO",
+   "rerank": 0.3364345697936037,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "sign in succeeds then immediately asks to sign in again Acme 4",
+   "expected": "PB-SSO",
+   "got": "PB-SSO",
+   "rerank": 0.8596513962214289,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "identity provider redirect loop workspace users cannot get in",
+   "expected": "PB-SSO",
+   "got": "PB-SSO",
+   "rerank": 0.4028998453016541,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "SSO bounce loop clock skew certificate issue",
+   "expected": "PB-SSO",
+   "got": "PB-SSO",
+   "rerank": 0.951822016799364,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "federated login cycles forever private window test",
+   "expected": "PB-SSO",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "SAML assertion accepted but session never sticks",
+   "expected": "PB-SSO",
+   "got": "PB-SSO",
+   "rerank": 0.005836313031572281,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "login page refresh loop after IdP authentication",
+   "expected": "PB-SSO",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "huge report download never completes 80000 rows",
+   "expected": "PB-EXPORT",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "spreadsheet export hangs on large dataset",
+   "expected": "PB-EXPORT",
+   "got": "PB-EXPORT",
+   "rerank": 0.0037265332201416655,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "CSV generation times out for big accounts",
+   "expected": "PB-EXPORT",
+   "got": "PB-EXPORT",
+   "rerank": 0.8841601376142603,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "report file stuck preparing over fifty thousand lines",
+   "expected": "PB-EXPORT",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "bulk data download fails signed link needed",
+   "expected": "PB-EXPORT",
+   "got": "PB-EXPORT",
+   "rerank": 0.5342856428672828,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "export job pending forever Acme Reports",
+   "expected": "PB-EXPORT",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "large table export split into chunks",
+   "expected": "PB-EXPORT",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "invoice webhook delivered twice duplicate billing",
+   "expected": "PB-WEBHOOK",
+   "got": "PB-WEBHOOK",
+   "rerank": 0.909452835161725,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "payment notifications retrying and creating copies",
+   "expected": "PB-WEBHOOK",
+   "got": "PB-WEBHOOK",
+   "rerank": 2.210537999638085,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "webhook idempotency duplicate invoice Acme Billing",
+   "expected": "PB-WEBHOOK",
+   "got": "PB-WEBHOOK",
+   "rerank": 0.99927100574328,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "billing events replayed multiple times",
+   "expected": "PB-WEBHOOK",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": false
+  },
+  {
+   "query": "retried webhook made second invoice",
+   "expected": "PB-WEBHOOK",
+   "got": "PB-WEBHOOK",
+   "rerank": 0.7197449623066676,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "invoice event handler not deduplicating retries",
+   "expected": "PB-WEBHOOK",
+   "got": "PB-WEBHOOK",
+   "rerank": 0.025448012884704496,
+   "low": false,
+   "correct": true
+  },
+  {
+   "query": "office printer toner replacement schedule",
+   "expected": "NONE",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": true
+  },
+  {
+   "query": "best coffee beans for espresso",
+   "expected": "NONE",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": true
+  },
+  {
+   "query": "weather forecast tomorrow Jakarta",
+   "expected": "NONE",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": true
+  },
+  {
+   "query": "how to change bicycle tire",
+   "expected": "NONE",
+   "got": "NONE",
+   "rerank": null,
+   "low": true,
+   "correct": true
+  }
+ ]
+}
