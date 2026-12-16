@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=18
+Live: https://vexorhq.github.io/loopback/?v=19
 
 ## Meko integration (real datapack)
 
@@ -57,3 +57,18 @@ holdout2 raw 9/12, intake query-expansion 10/12 with one regression
 in eval-recall-v2.json. Demo video draft loopback-demo-draft.mp4
 (screenshots + local TTS narration, <5 min) — draft only, final video
 after pilot / owner ACC.
+
+## v19 evidence room + intake guard
+
+Evidence room loads eval-recall-v2.json in the browser: tuned frozen set
+(23/24) kept separate from fresh holdouts (6/12; 9/12 raw, 10/12 expanded),
+Wilson 95% intervals shown, misses-first filterable table with every row.
+Judge live evaluation now routes through a scored intake classifier with
+word-boundary matching (fixes the "espresso contains sso" substring bug)
+and an ambiguity guard: near-equal category scores ask a clarifying
+question instead of expanding into the wrong playbook — the exact failure
+behind the one expansion regression. Classifier vocabulary was tuned on
+the seen eval queries, so its replay score is not a fresh-holdout claim.
+71-second demo film draft embedded in the page. Mobile sticky action bar
+rethemed dark (was a leftover white blob). Still seeded, no real users,
+pilot not run, submit waits for owner ACC.
