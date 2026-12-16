@@ -143,3 +143,7 @@ Spring pointer physics on the 3D agent (velocity carried through re-targets, del
 - v42: sidebar upgrade (grouped Workspace/Proof, live badges, Meko status, collapsible icon rail persisted) + decision trace bilateral symmetry animation (centre spine draw, mirrored staggered cards, node pop; single rail on mobile, reduced-motion safe).
 
 - v43: security audit (CSP + referrer meta, HTML escaping for intake/stored/fetched data, stricter localStorage validation, text-only feed), functional audit 15/15 desktop, demo film rebuilt from current UI (43s, 1080p, captioned, Kokoro narration).
+
+- v44-v48: decision trace geometry locked (solid connectors to node centres, one calm spine highlight, measured symmetry mobile/desktop).
+- v49-v51: 3D agent character rebuilt (chunky limbs, volume shading, tap reaction), desktop/mobile bug audit (overflow 0, stacking fixes).
+- v52: pilot readiness evidence loop + per-playbook provenance + downloadable pilot pack; pilot not started, no users claimed.

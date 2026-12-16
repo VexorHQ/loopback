@@ -11,11 +11,11 @@ GitHub https://github.com/VexorHQ.
 
 **Tagline:** Support agents that never solve it twice.
 
-**Live demo:** https://vexorhq.github.io/loopback/?v=25
+**Live demo:** https://vexorhq.github.io/loopback/?v=53
 
 **Repository:** https://github.com/VexorHQ/loopback
 
-**Video (71s draft, under the 5-minute limit):**
+**Video (43s draft, under the 5-minute limit):**
 https://vexorhq.github.io/loopback/loopback-demo.mp4
 
 **What it does:** Loopback turns resolved support cases into verified,
@@ -46,11 +46,11 @@ the failure mode is declining, not hallucinating. 12 miss rows published.
 
 **Honest limits:** seeded demo data in a real datapack; no pilot users yet
 (pilot protocol in PILOT.md: 3 agents, 20 real tickets, baseline vs
-Loopback); video is a TTS-narrated draft.
+Loopback); video is a TTS-narrated draft (43s, 1080p, current UI). Pilot readiness panel + downloadable pilot pack are live in Playbooks; pilot has not started.
 
 ## Checklist before pressing submit
 
 - [ ] Owner ACC to submit
 - [ ] Final video cut approved (or draft accepted as-is)
-- [ ] Live URL loads v28, repo public, proof.py passes from a fresh clone
+- [ ] Live URL loads v53, repo public, proof.py passes from a fresh clone
 - [ ] Fields above pasted, team/registration confirmed on HackerEarth
