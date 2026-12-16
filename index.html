@@ -265,6 +265,30 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 .stat b{font-variant-numeric:tabular-nums}
 #activity-text{overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.activity .when{display:none}}
 @media(prefers-reduced-motion:reduce){.card,.casebtn,#activity-text{transition:none}.activity .pulse{animation:none}.card:hover,.casebtn:hover{transform:none}}
+
+/* v32 guided tour: visual spotlight, not a text toast */
+.tourspot{position:fixed;z-index:70;border:3px solid #2dd4bf;border-radius:18px;box-shadow:0 0 0 9999px rgba(3,6,12,.74),0 0 0 6px rgba(45,212,191,.22),0 18px 50px -12px rgba(45,212,191,.55);pointer-events:none;opacity:0;transition:top .45s cubic-bezier(.23,1,.32,1),left .45s cubic-bezier(.23,1,.32,1),width .45s cubic-bezier(.23,1,.32,1),height .45s cubic-bezier(.23,1,.32,1),opacity .3s}
+.tourspot.on{opacity:1}
+.tourspot::after{content:"";position:absolute;inset:-3px;border-radius:18px;border:3px solid rgba(45,212,191,.75);animation:tourPulse 1.6s ease-out infinite}
+@keyframes tourPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.035,1.06)}}
+.tourcard{position:fixed;z-index:71;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);width:min(560px,calc(100vw - 24px));background:rgba(10,18,32,.96);backdrop-filter:blur(18px);border:1px solid rgba(45,212,191,.5);border-radius:24px;padding:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.85);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.23,1,.32,1)}
+.tourcard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.tourhead{display:flex;gap:14px;align-items:flex-start}
+.touricon{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#0c2b28;border:1px solid #134e4a;color:#5eead4}
+.touricon.bad{background:#2a1215;border-color:#7f1d1d;color:#fda4af}
+.touricon.warn{background:#2a1e08;border-color:#7c2d12;color:#fdba74}
+.tourcard h2{margin:2px 0 4px;font-size:20px;letter-spacing:-.02em;color:#fff}
+.tourcard p{margin:0;color:#c3cede;font-size:14.5px;line-height:1.55}
+.tourstep{font-size:11px;font-weight:800;letter-spacing:.12em;color:#5eead4}
+.tourdots{display:flex;gap:7px;margin:16px 0 4px}
+.tourdots i{flex:1;height:5px;border-radius:99px;background:#22304a;overflow:hidden;position:relative}
+.tourdots i.done{background:#2dd4bf}
+.tourdots i.now::after{content:"";position:absolute;inset:0;background:#2dd4bf;transform-origin:left;animation:tourFill 5s linear both}
+@keyframes tourFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tourbtns{display:flex;gap:9px;margin-top:14px}
+.tourbtns .primary{flex:1;min-height:52px}
+.tourbtns .mini{min-height:52px}
+@media(prefers-reduced-motion:reduce){.tourspot,.tourcard{transition:none}.tourspot::after,.tourdots i.now::after{animation:none}.tourdots i.now{background:#2dd4bf}}
 </style></head><body>
 <div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -274,7 +298,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v31 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v32 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
@@ -293,6 +317,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 </main></div>
 <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palettebox"><div class="palettehead"><div><h2>Jump to</h2><p class="sub">Press <span class="kbd">Esc</span> to close · <span class="kbd">1</span>–<span class="kbd">4</span> switch views</p></div><button type="button" class="iconbtn" id="palette-close" aria-label="Close command palette" title="Close command palette" onclick="closePalette()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button type="button" class="mini" onclick="paletteGo('case')">Case — verified reuse</button><button type="button" class="mini" onclick="paletteGo('inbox')">Inbox — triage new case</button><button type="button" class="mini" onclick="paletteGo('playbooks')">Playbooks — promote / retire</button><button type="button" class="mini" onclick="paletteGo('benchmark')">Benchmark — impact + ablation</button><button type="button" class="primary" style="width:100%;margin-top:12px" onclick="closePalette();runTour()">Guided tour · 4 steps</button></div></div>
 <div class="scrim" id="scrim" onclick="closeSidebar()" aria-hidden="true"></div>
+<div class="tourspot" id="tourspot" aria-hidden="true"></div>
+<div class="tourcard" id="tourcard" role="dialog" aria-modal="false" aria-label="Guided tour" aria-live="polite">
+ <div class="tourhead"><span class="touricon" id="touricon"></span><div><span class="tourstep" id="tourstep"></span><h2 id="tourtitle"></h2><p id="tourbody"></p></div></div>
+ <div class="tourdots" id="tourdots" aria-hidden="true"></div>
+ <div class="tourbtns"><button type="button" class="mini" id="tourback" onclick="tourStep(tourIdx-1)">Back</button><button type="button" class="mini" onclick="endTour()">Skip</button><button type="button" class="primary" id="tournext" onclick="tourStep(tourIdx+1)">Next</button></div>
+</div>
 <script>
 const icons={case:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',inbox:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>',playbooks:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg>',benchmark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
 const SEED_PLAYBOOKS={
@@ -427,7 +457,22 @@ function curate(id,act){const pb=playbooks[id];if(act==="retire"){pb.state="Stal
 function exportReport(){const data={seeded:true,n:20,systems:{stateless:{success:46,minutes:18.2,tokens:4200,harmful:9},plainRag:{success:63,minutes:12.6,tokens:3100,harmful:6},loopback:{success:84,minutes:7.4,tokens:1900,harmful:1}},note:"Seeded held-out demo data, not real customers."};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="loopback-benchmark.json";a.click();URL.revokeObjectURL(a.href);toast("Benchmark JSON exported.")}
 async function copyTrace(){const p=cur.playbook;const txt=`Loopback trace ${cur.id}: ${cur.title} | source ${p.source} | scope ${p.scope} | conditions ${cur.conds.filter(c=>c[1]).length}/${cur.conds.length} | confidence ${p.conf}% | outcome ${cur.outcome||"pending"}`;try{await navigator.clipboard.writeText(txt);toast("Decision trace copied.")}catch{toast(txt)}}
 let tourTimers=[];
-function runTour(){tourTimers.forEach(clearTimeout);tourTimers=[];const steps=[["C-1042","1/4 [Meko+Innovation] Verified repeat: conditions all match, fix can be approved."],["C-1043","2/4 [Technical] Near-miss: same product, wrong cause — approve is blocked."],["C-1045","3/4 [Meko governance] Stale scope: old fix retired for this version."],["BENCH","4/4 [Impact] Benchmark: held-out, seeded, methodology disclosed."]];steps.forEach((st,i)=>{tourTimers.push(setTimeout(()=>{if(st[0]==="BENCH"){go("benchmark")}else{cur=cases.find(c=>c.id===st[0]);render();go("case")}toast(st[1])},i*2600))})}
+const TOUR=[
+{case:"C-1042",target:"#view-case .conds",icon:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>',cls:"",kicker:"STEP 1 · MEKO + INNOVATION",title:"Verified repeat — memory reused",body:"Same SSO loop as source case C-0971. Look at the checklist: all 4 applicability conditions match, so the verified fix can be approved."},
+{case:"C-1043",target:"#view-case .conds .no",icon:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>',cls:"warn",kicker:"STEP 2 · TECHNICAL GATE",title:"Near-miss — wrong fix refused",body:"Similar words, different cause. The highlighted condition fails (invalid password, not a redirect loop), so Approve stays blocked. Plain RAG would have reused it."},
+{case:"C-1045",target:"#view-case .casehead",icon:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>',cls:"bad",kicker:"STEP 3 · MEKO GOVERNANCE",title:"Stale scope — retired, not applied",body:"This playbook only covers Billing 1.7 and the case is 1.9. It stayed private in Meko and is blocked here until re-verified for the new version."},
+{case:"BENCH",target:"#view-benchmark tr.win",icon:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',cls:"",kicker:"STEP 4 · IMPACT",title:"Benchmark — held-out, misses included",body:"Seeded held-out set, methodology disclosed: Loopback 84% vs 63% plain RAG vs 46% stateless, with 1 harmful/stale application instead of 6 or 9."}];
+let tourIdx=-1,tourAuto=null;
+function tourPlace(){const st=TOUR[tourIdx];if(!st)return;const el=document.querySelector(st.target);const spot=document.getElementById("tourspot");if(!el){spot.classList.remove("on");return}const r=el.getBoundingClientRect(),pad=10;spot.style.top=(r.top-pad)+"px";spot.style.left=(r.left-pad)+"px";spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";spot.classList.add("on")}
+function tourStep(i){clearTimeout(tourAuto);if(i<0)return;if(i>=TOUR.length){endTour();toast("Guided tour complete: reuse, refuse, retire, measure.");return}tourIdx=i;const st=TOUR[i];if(st.case==="BENCH"){go("benchmark")}else{cur=cases.find(c=>c.id===st.case);render();go("case")}
+const card=document.getElementById("tourcard");document.getElementById("tourstep").textContent=st.kicker+" · "+(i+1)+" / "+TOUR.length;document.getElementById("tourtitle").textContent=st.title;document.getElementById("tourbody").textContent=st.body;const ic=document.getElementById("touricon");ic.innerHTML=st.icon;ic.className="touricon "+st.cls;document.getElementById("tourdots").innerHTML=TOUR.map((_,j)=>`<i class="${j<i?"done":j===i?"now":""}"></i>`).join("");document.getElementById("tourback").disabled=i===0;document.getElementById("tournext").textContent=i===TOUR.length-1?"Finish":"Next";card.classList.add("on");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const el=document.querySelector(st.target);if(el)setTimeout(()=>{el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(tourPlace,reduce?60:480)},80);
+if(!reduce)tourAuto=setTimeout(()=>tourStep(tourIdx+1),5200)}
+function runTour(){closePalette();document.getElementById("toast").style.display="none";tourStep(0);setTimeout(()=>document.getElementById("tournext").focus(),350)}
+function endTour(){clearTimeout(tourAuto);tourIdx=-1;document.getElementById("tourcard").classList.remove("on");document.getElementById("tourspot").classList.remove("on")}
+addEventListener("resize",()=>{if(tourIdx>=0)tourPlace()});
+addEventListener("scroll",()=>{if(tourIdx>=0)requestAnimationFrame(tourPlace)},{passive:true});
+document.addEventListener("keydown",e=>{if(tourIdx>=0&&e.key==="Escape")endTour()});
 function calcImpact(){const t=+document.getElementById('calc-tickets')?.value||0,m=+document.getElementById('calc-mins')?.value||0,c=+document.getElementById('calc-cost')?.value||0;const hrs=t*m/60;const el=document.getElementById('calc-out');if(el)el.textContent=`≈ ${hrs.toFixed(1)} agent-hours/month saved ≈ $${(hrs*c).toLocaleString(undefined,{maximumFractionDigits:0})}/month at your inputs.`}
 function ablate(k){const d={full:'Full Loopback: 84% success · 1 harmful/stale. Condition check + verified gate + retirement all on.',nocond:'No condition check: near-miss fixes get applied — success falls toward plain RAG (63%) and harmful/stale rises. The check is the moat, not retrieval.',nogate:'No verified gate: unverified suggestions promoted as trusted — wrong fixes spread to every agent. Gate = ≥2 in-scope outcomes.',noretire:'No stale retirement: version-scoped fixes keep firing after upgrades — stale applications return (benchmark stale slice: 75% refused correctly with retirement).'};document.getElementById('ablate-out').textContent=d[k]}
 render();calcImpact();ablate('full');
