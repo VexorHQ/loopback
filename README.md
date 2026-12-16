@@ -130,3 +130,6 @@ JarvisAI UI/UX consulted; fixed mobile main column (240px -> full width), hero o
 
 ## v38 modern redesign + bug audit
 Fresh light identity (cool canvas, white cards, teal-indigo accent, dark proof panel + sidebar), replacing the dark command-center look. Full bug audit: render no longer wipes evidence/abstention/miss-replay/judge/fixture state, stale playbooks cannot be promoted, intake match reflects symptom check, fixtures stay frozen after intake/fork, fork persists with unique ids, calculator clamps negatives, palette 1-4 works, corrupt localStorage reseeds instead of crashing, judge input submits on Enter. Verified: Playwright 320/390/768/1440 overflow 0, tap targets >=44px, 76 buttons clicked with no page errors, proof.py 16/16.
+
+## v39 animation + effects detail
+Scroll reveal with stagger (MutationObserver re-applies after re-render), proof count-up, animated gradient headline, flowing hero arrows, scroll progress bar, proof-panel glow sweep, activity shimmer, icon/pill pop, toast slide, card spotlight hover, primary shine. Transform/opacity only, strong ease-out, hover gated to fine pointers, all movement off under prefers-reduced-motion. Verified 21/21 (320/390/1440 overflow 0, errors 0, tap targets, drawer, tour, palette, views, reduced motion) + proof.py 16/16.
