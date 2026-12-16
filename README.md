@@ -124,3 +124,6 @@ JarvisAI UI/UX critique applied: tighter typography/density (hero 54px max), 8px
 
 ## v36 evidence-first workspace
 JarvisAI UI/UX round: unified tokens (#101318/#191e26/#2a313c/#63d6bd), one hierarchy across screens, anchor scroll offset under sticky bars, reduced-transparency and print styles. Seeded data, no pilot claimed.
+
+## v37 visual audit fixes
+JarvisAI UI/UX consulted; fixed mobile main column (240px -> full width), hero only on Case view, ledger/provenance overlap, tourbar clipping, tap targets. Playwright 320/390/1440 overflow 0.
