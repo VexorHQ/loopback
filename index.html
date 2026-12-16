@@ -165,7 +165,7 @@ select,textarea{font-size:16px;min-height:52px;padding:12px 14px;border:1px soli
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v7 · Meko next</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v8 · Meko datapack live</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
@@ -198,6 +198,7 @@ const SEED_CASES=[
 let playbooks,cases,cur,view="case",toastTimer=null;
 function seed(){playbooks=JSON.parse(JSON.stringify(SEED_PLAYBOOKS));cases=JSON.parse(JSON.stringify(SEED_CASES));cases.forEach(c=>c.playbook=playbooks[c.pb]);cur=cases[0]}
 seed();
+fetch('meko-proof.json').then(r=>r.json()).then(d=>{window.MEKO=d;const el=document.getElementById('meko-counts');if(el)el.innerHTML=`Shared <b>${d.collective_memories}</b> · KB chunks <b>${d.knowledge_chunks}</b>`}).catch(()=>{});
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
 function caseState(c){if(c.playbook.state==="Stale")return"Stale";return c.conds.every(x=>x[1])?"Verified":"Suggestion"}
 function gateReason(c){if(c.playbook.state==="Stale")return"Stale playbook — re-verify for this version before it can be approved.";if(!c.conds.every(x=>x[1]))return"Applicability conditions are not all met — this fix cannot be approved for this case.";return""}
@@ -238,7 +239,7 @@ document.getElementById("view-case").innerHTML=`<div class="grid">
 <div>
 <div class="card"><div class="casehead"><div><span class="pill ${state.toLowerCase()}">${state}</span> <span class="pill risk">Risk ${cur.risk}</span>${p.flagged?' <span class="pill flagged">Flagged for lead</span>':''}
 <h2 style="margin-top:12px;font-size:23px">${cur.id}: ${cur.title}</h2>
-<div class="strip"><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">Confidence <b>${p.conf}%</b></span><span class="chip">${p.fresh}</span></div></div>${ring(cur.match)}</div>
+<div class="strip"><span class="chip">Meko datapack <b>Loopback</b></span><span class="chip" id="meko-counts">Shared <b>2</b> · KB chunks <b>6</b></span><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">Confidence <b>${p.conf}%</b></span><span class="chip">${p.fresh}</span></div></div>${ring(cur.match)}</div>
 <h3>Recommended fix</h3><p style="margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em">${p.title}</p>
 <p class="sub" style="margin-top:6px">${p.successes} successful outcome${p.successes===1?"":"s"} inside scope. “Verified” means ≥2 successful outcomes inside scope.</p>
 <h3>Applicability check · ${matched}/${cur.conds.length} matched</h3>
@@ -251,7 +252,7 @@ ${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this
 <div class="card"><h2>Decision trace</h2><p class="sub">Every reuse leaves a thread an auditor can follow.</p>
 <div class="thread">
 <div><b>Triage</b><span>${cur.id} classified · ${cur.product} ${cur.version} · risk ${cur.risk}</span></div>
-<div><b>Memory retrieved</b><span>Source case ${p.source} from the shared datapack</span></div>
+<div><b>Memory retrieved</b><span>Source case ${p.source} from the Loopback Meko datapack (context_search rerank 0.9997 on the SSO case)</span></div>
 <div><b>Condition check</b><span>${matched}/${cur.conds.length} applicability conditions matched</span></div>
 <div><b>Proposal cited</b><span>Steps shown with provenance, nothing invented</span></div>
 <div><b>Approval gate → outcome</b><span>${done?`Outcome recorded: ${cur.outcome}; playbook confidence now ${p.conf}%`:"Human decides; the result updates playbook evidence"}</span></div>

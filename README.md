@@ -3,8 +3,24 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live demo: seeded data, labelled honestly. Meko datapack integration next
-(account step pending). Benchmark: 20 seeded held-out cases, stateless vs
-plain RAG vs Loopback.
+Live: https://vexorhq.github.io/loopback/?v=8
+
+## Meko integration (real datapack)
+
+Seeded demo playbooks live in the real **Loopback Meko datapack**
+(`6475d21c-e86e-4dd4-8817-36b0ac4cb123`, owner):
+
+- `playbooks.md` uploaded to the knowledge base, indexed (4 chunks).
+- 3 playbook memories added via MCP `memory_add`; the 2 verified playbooks
+  (PB-SSO, PB-EXPORT) promoted to shared collective memory via
+  `POST /promote-memories`; the stale PB-WEBHOOK stays private.
+- Proof: MCP `context_search` for "SSO login loops back to sign-in SAML
+  Acme Cloud" returns PB-SSO as top knowledge hit (hybrid, rerank 0.9997).
+  Counts and IDs in `meko-proof.json`, also stored as a Meko artifact.
+- The browser reads the synced `meko-proof.json` snapshot. Live Meko calls
+  run server-side with the API key; the key never ships to the browser.
+
+Seeded data, labelled honestly — not real customers. Benchmark: 20 seeded
+held-out cases, stateless vs plain RAG vs Loopback.
 
 ContextCon deadline 18 Jan 2027 14:59 WIB. Submit only after owner ACC.
