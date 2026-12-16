@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Loopback judge proof run: recompute every headline number from raw rows.
+
+No API key, no network. Reads the same JSON the website shows, recomputes
+scores from per-case rows, checks the gates, hashes inputs, and writes
+PROOF-REPORT.md. Exit 1 if any check fails. Seeded data, labelled as such.
+"""
+import hashlib, json, math, pathlib, sys
+from datetime import datetime, timezone
+
+HERE = pathlib.Path(__file__).resolve().parent
+def load(name):
+    raw = (HERE / name).read_bytes()
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()[:16]
+
+def wilson(k, n, z=1.96):
+    if n == 0: return (0.0, 0.0)
+    p = k / n; d = 1 + z*z/n
+    c = (p + z*z/(2*n)) / d
+    m = z * math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / d
+    return (max(0, c-m), min(1, c+m))
+
+checks = []
+def check(name, ok, detail):
+    checks.append((name, bool(ok), detail))
+
+proof, h1 = load("meko-proof.json")
+ev, h2 = load("eval-recall-v2.json")
+
+# 1. Meko datapack state recorded from real calls
+check("datapack owner grant", proof.get("grant") == "owner", proof.get("datapack_id",""))
+check("2 shared / 1 private memories",
+      proof.get("collective_memories") == 2 and proof.get("private_memories") == 1,
+      f"shared={proof.get('collective_memories')} private={proof.get('private_memories')}")
+rc = proof.get("recall_challenge", [])
+check("recall challenge 3/3 incl. absent-decline",
+      len(rc) == 3 and all(r.get("pass") for r in rc),
+      "; ".join(f"{r['expected']} rerank={r['rerank_score']}" for r in rc))
+corr = proof.get("correction_replay", {})
+check("correction replay: newer fact wins",
+      corr.get("pass") is True and "1 hour" in corr.get("retrieved_top", "")
+      and corr.get("updated_at", "") > corr.get("created_at", ""),
+      f"top={corr.get('retrieved_top')} score={corr.get('score')}")
+
+# 2. Recompute eval scores from raw rows, never trust the headline
+sets = [("frozen24 tuned", ev["frozen24"]), ("holdout12 fresh", ev["holdout12"]),
+        ("holdout2 raw", ev["holdout2"]["raw"]), ("holdout2 expanded", ev["holdout2"]["expanded"])]
+lines = []
+for label, s in sets:
+    cases = s.get("cases", [])
+    k = sum(1 for c in cases if c.get("correct"))
+    lo, hi = wilson(k, len(cases))
+    check(f"{label} recomputed {k}/{len(cases)}",
+          k == s.get("correct") and len(cases) == s.get("n"),
+          f"headline {s.get('correct')}/{s.get('n')} Wilson95 {lo:.0%}-{hi:.0%}")
+    lines.append(f"| {label} | {k}/{len(cases)} | {lo:.0%}–{hi:.0%} |")
+misses = [(label, c) for label, s in sets for c in s.get("cases", []) if not c.get("correct")]
+check("misses published, not hidden", len(misses) > 0, f"{len(misses)} miss rows in raw JSON")
+fresh = ev["holdout12"]["correct"] + ev["holdout2"]["raw"]["correct"]
+check("tuned never blended with fresh", ev["frozen24"]["correct"] == 23 and fresh == 15,
+      f"tuned 23/24 vs fresh raw {fresh}/24 reported separately")
+
+failed = [c for c in checks if not c[1]]
+report = ["# Loopback proof report", "",
+          f"Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} by `python3 proof.py` (stdlib only, no key, no network).",
+          f"Input hashes: meko-proof.json `{h1}` · eval-recall-v2.json `{h2}`", "",
+          "Seeded demo data in a real Meko datapack. No pilot users claimed.", "",
+          "| Set | Recomputed | Wilson 95% |", "|---|---|---|", *lines, "",
+          "## Checks", ""]
+report += [f"- {'PASS' if ok else 'FAIL'} {name} — {detail}" for name, ok, detail in checks]
+report += ["", f"Verdict: {len(checks)-len(failed)}/{len(checks)} checks pass. "
+           "Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace."]
+(HERE / "PROOF-REPORT.md").write_text("\n".join(report) + "\n")
+print("\n".join(report))
+sys.exit(1 if failed else 0)

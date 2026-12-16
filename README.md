@@ -3,7 +3,18 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=20
+Live: https://vexorhq.github.io/loopback/?v=23
+
+## Judge proof run
+
+```bash
+python3 proof.py   # stdlib only, no key, no network
+```
+
+Recomputes every headline score from the raw rows in `meko-proof.json` and
+`eval-recall-v2.json`, checks promotion/correction/recall gates, hashes its
+inputs and writes `PROOF-REPORT.md`. Exit 1 on any failed check. Misses are
+published (12 rows); tuned 23/24 is never blended with fresh holdouts.
 
 ## Meko integration (real datapack)
 

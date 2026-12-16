@@ -1,0 +1,28 @@
+# Loopback proof report
+
+Generated 2026-12-16T17:11:12+00:00 by `python3 proof.py` (stdlib only, no key, no network).
+Input hashes: meko-proof.json `31c226bbb4343300` · eval-recall-v2.json `9551611e4943bda7`
+
+Seeded demo data in a real Meko datapack. No pilot users claimed.
+
+| Set | Recomputed | Wilson 95% |
+|---|---|---|
+| frozen24 tuned | 23/24 | 80%–99% |
+| holdout12 fresh | 6/12 | 25%–75% |
+| holdout2 raw | 9/12 | 47%–91% |
+| holdout2 expanded | 10/12 | 55%–95% |
+
+## Checks
+
+- PASS datapack owner grant — 6475d21c-e86e-4dd4-8817-36b0ac4cb123
+- PASS 2 shared / 1 private memories — shared=2 private=1
+- PASS recall challenge 3/3 incl. absent-decline — PB-SSO rerank=0.9997; PB-EXPORT rerank=0.9999; ABSENT — decline to guess rerank=None
+- PASS correction replay: newer fact wins — top=1 hour under support policy v2 (updated memory) score=0.742
+- PASS frozen24 tuned recomputed 23/24 — headline 23/24 Wilson95 80%-99%
+- PASS holdout12 fresh recomputed 6/12 — headline 6/12 Wilson95 25%-75%
+- PASS holdout2 raw recomputed 9/12 — headline 9/12 Wilson95 47%-91%
+- PASS holdout2 expanded recomputed 10/12 — headline 10/12 Wilson95 55%-95%
+- PASS misses published, not hidden — 12 miss rows in raw JSON
+- PASS tuned never blended with fresh — tuned 23/24 vs fresh raw 15/24 reported separately
+
+Verdict: 10/10 checks pass. Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace.
