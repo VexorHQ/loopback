@@ -111,3 +111,10 @@ JarvisAI round: submission is the blocker, not building. `SUBMISSION.md`
 holds paste-ready HackerEarth fields (tagline, demo, repo, 71s video,
 real-Meko usage, proof.py evidence, honest limits) plus a pre-submit
 checklist. Not submitted; owner ACC required.
+
+## v34 professional redesign
+JarvisAI + UI/UX skills: near-black canvas, off-white type, one teal accent,
+hairline borders, minimal shadows, strict grid, sticky compact toolbar,
+measured-proof panel (metric + source + date), meta labels removed from the
+page. Guided tour is a visual spotlight over the real UI; demo video stays a
+plain player with no explanation copy.
