@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=19
+Live: https://vexorhq.github.io/loopback/?v=20
 
 ## Meko integration (real datapack)
 
@@ -72,3 +72,15 @@ the seen eval queries, so its replay score is not a fresh-holdout claim.
 71-second demo film draft embedded in the page. Mobile sticky action bar
 rethemed dark (was a leftover white blob). Still seeded, no real users,
 pilot not run, submit waits for owner ACC.
+
+## v20 visible icon controls
+
+Fixed the invisible sidebar close icon: the dark redesign changed `--ink`
+to near-white while the close button kept a white background, producing a
+white × on white. Sidebar and command-palette close controls now share a
+48px dark icon button with an explicit white, thick-stroke SVG. The command
+palette gained a visible close button for touch users, focus moves into the
+dialog, Tab is trapped while it is open, Escape/close restores focus, and
+number shortcuts no longer fire behind the modal. Applicability check/cross
+marks are now SVG icons on dark high-contrast badges instead of text glyphs.
+Still seeded, no real users, pilot not run, submit waits for owner ACC.

@@ -222,16 +222,35 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .missrow td{background:#2a1215}.okrow td:first-child{color:#5eead4;font-weight:800}.missrow td:first-child{color:#fda4af;font-weight:800}
 video.demo{width:100%;border-radius:16px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
 @media(max-width:760px){.evgrid{grid-template-columns:1fr 1fr}}
+/* v20 visible icon controls: explicit paint, never theme-token roulette */
+.iconbtn{display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border:1px solid #3b5878;border-radius:14px;background:#111c30;color:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.9)}
+.iconbtn svg{display:block;width:24px;height:24px}
+.iconbtn:active{background:#0c2b28;border-color:#2dd4bf;color:#ccfbf1}
+@media(hover:hover) and (pointer:fine){.iconbtn:hover{background:#18283f;border-color:#5eead4;color:#fff}}
+.closebtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2}
+@media(min-width:901px){.rail .closebtn{display:none}}
+@media(max-width:900px){.rail .closebtn{display:grid}}
+.palette{padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.palettebox{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+.palettehead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.palettehead h2{margin:2px 0 0}
+.palettebox .mini,.palettebox .primary{min-height:52px}
+.palettebox .iconbtn{width:48px;flex:none;margin-top:0}
+.conds .ic svg{display:block;width:15px;height:15px}
+.conds .ok .ic{background:#0c2b28;color:#5eead4;border:1px solid #134e4a}
+.conds .no .ic{background:#2a1215;color:#fda4af;border:1px solid #7f1d1d}
+.jumpbtn{display:inline-flex;align-items:center;gap:8px}
+.jumpbtn svg{flex:none}
 </style></head><body>
 <div class="shell">
-<aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="closebtn" id="closebtn" aria-label="Close sidebar" onclick="closeSidebar()">×</button>
+<aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span><b>Loopback</b><small>Verified fixes, reused safely</small></span></div>
  <div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Primary"></nav>
  <div class="spacer"></div>
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v19 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v20 · Meko datapack live</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
@@ -241,13 +260,13 @@ video.demo{width:100%;border-radius:16px;border:1px solid var(--line);background
   <div class="stat"><b>1</b><span>harmful / stale</span></div>
  </div></section>
  <div class="toast" id="toast" role="status" aria-live="polite"></div>
- <div class="tourbar"><button type="button" class="primary" onclick="runTour()">Run 60-second demo</button><button type="button" class="mini" onclick="openPalette()">⌘K Jump</button><button type="button" class="mini" onclick="toggleJudge()">Judge view</button><button type="button" class="mini" onclick="go('inbox');setTimeout(()=>document.getElementById('new-title')?.focus(),80)">New case intake</button><span><small>Guided: verified reuse → near-miss blocked → stale retired → benchmark.</small></span></div>
+ <div class="tourbar"><button type="button" class="primary" onclick="runTour()">Run 60-second demo</button><button type="button" class="mini jumpbtn" onclick="openPalette()" aria-haspopup="dialog" aria-controls="palette"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Jump <span class="kbd">⌘K</span></button><button type="button" class="mini" onclick="toggleJudge()">Judge view</button><button type="button" class="mini" onclick="go('inbox');setTimeout(()=>document.getElementById('new-title')?.focus(),80)">New case intake</button><span><small>Guided: verified reuse → near-miss blocked → stale retired → benchmark.</small></span></div>
  <section id="view-case"></section>
  <section id="view-inbox" class="hidden"></section>
  <section id="view-playbooks" class="hidden"></section>
  <section id="view-benchmark" class="hidden"></section>
 </main></div>
-<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palettebox"><h2 style="margin:0">Jump to</h2><p class="sub">Press <span class="kbd">Esc</span> to close · <span class="kbd">1</span>–<span class="kbd">4</span> switch views</p><button type="button" class="mini" onclick="paletteGo('case')">Case — verified reuse</button><button type="button" class="mini" onclick="paletteGo('inbox')">Inbox — triage new case</button><button type="button" class="mini" onclick="paletteGo('playbooks')">Playbooks — promote / retire</button><button type="button" class="mini" onclick="paletteGo('benchmark')">Benchmark — impact + ablation</button><button type="button" class="primary" style="width:100%;margin-top:12px" onclick="closePalette();runTour()">Run 60-second demo</button></div></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palettebox"><div class="palettehead"><div><h2>Jump to</h2><p class="sub">Press <span class="kbd">Esc</span> to close · <span class="kbd">1</span>–<span class="kbd">4</span> switch views</p></div><button type="button" class="iconbtn" id="palette-close" aria-label="Close command palette" title="Close command palette" onclick="closePalette()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button type="button" class="mini" onclick="paletteGo('case')">Case — verified reuse</button><button type="button" class="mini" onclick="paletteGo('inbox')">Inbox — triage new case</button><button type="button" class="mini" onclick="paletteGo('playbooks')">Playbooks — promote / retire</button><button type="button" class="mini" onclick="paletteGo('benchmark')">Benchmark — impact + ablation</button><button type="button" class="primary" style="width:100%;margin-top:12px" onclick="closePalette();runTour()">Run 60-second demo</button></div></div>
 <div class="scrim" id="scrim" onclick="closeSidebar()" aria-hidden="true"></div>
 <script>
 const icons={case:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',inbox:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>',playbooks:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg>',benchmark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
@@ -312,7 +331,7 @@ document.getElementById("view-case").innerHTML=`<div class="grid">
 <h3>Recommended fix</h3><p style="margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em">${p.title}</p>
 <p class="sub" style="margin-top:6px">${p.successes} successful outcome${p.successes===1?"":"s"} inside scope. “Verified” means ≥2 successful outcomes inside scope.</p>
 <h3>Applicability check · ${matched}/${cur.conds.length} matched</h3>
-<ul class="conds">${cur.conds.map(c=>`<li class="${c[1]?'ok':'no'}"><span class="ic" aria-hidden="true">${c[1]?"✓":"✕"}</span>${c[0]}<span class="sr-only">${c[1]?"(matched)":"(not matched)"}</span></li>`).join("")}</ul>
+<ul class="conds">${cur.conds.map(c=>`<li class="${c[1]?'ok':'no'}"><span class="ic" aria-hidden="true">${c[1]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span>${c[0]}<span class="sr-only">${c[1]?"(matched)":"(not matched)"}</span></li>`).join("")}</ul>
 <h3>Cited steps</h3><ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
 ${gate&&!done?`<p class="gatenote">${gate}</p>`:""}
 ${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this case (${cur.outcome}). Reset the demo to replay it.</p>`:""}
@@ -381,10 +400,11 @@ render();calcImpact();ablate('full');
 function replyDraft(){const p=cur.playbook,gate=gateReason(cur);if(gate)return `Hi — thanks for flagging this. I found a related past case (${p.source}), but I am not applying that fix here yet: ${gate} I am checking the right path for ${cur.product} ${cur.version} and will update you with verified steps.`;return `Hi — this matches a verified resolution we have used successfully ${p.successes} times in scope (${p.scope}, source ${p.source}). Please try:\n${p.steps.map((x,i)=>`${i+1}. ${x}`).join("\n")}\nTell me if it works and I will record the outcome so the next agent reuses it safely.`}
 async function copyReply(){try{await navigator.clipboard.writeText(document.getElementById("reply-draft").textContent);toast("Reply draft copied.")}catch{toast("Copy blocked by browser — select the draft text manually.")}}
 function exportAudit(){const p=cur.playbook;const data={seededDemo:true,case:cur.id,title:cur.title,product:`${cur.product} ${cur.version}`,playbook:p.title,source:p.source,scope:p.scope,confidence:p.conf,conditions:cur.conds,gate:gateReason(cur)||null,outcome:cur.outcome||"pending",meko:{datapack:"Loopback",shared:2,private:1,kbChunks:6,rerank:0.9997,note:"Synced proof snapshot; API key never in browser."}};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download=`loopback-audit-${cur.id}.json`;a.click();URL.revokeObjectURL(a.href);toast("Audit pack exported.")}
-function openPalette(){document.getElementById("palette").classList.add("open")}
-function closePalette(){document.getElementById("palette").classList.remove("open")}
+let paletteReturnFocus=null;
+function openPalette(){const palette=document.getElementById("palette");if(palette.classList.contains("open"))return;paletteReturnFocus=document.activeElement;palette.classList.add("open");document.getElementById("palette-close").focus()}
+function closePalette(){const palette=document.getElementById("palette");if(!palette.classList.contains("open"))return;palette.classList.remove("open");if(paletteReturnFocus&&document.contains(paletteReturnFocus))paletteReturnFocus.focus();paletteReturnFocus=null}
 function paletteGo(v){closePalette();go(v)}
-document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}else if(e.key==="Escape"){closePalette()}else if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&["1","2","3","4"].includes(e.key)){go(["case","inbox","playbooks","benchmark"][+e.key-1])}});
+document.addEventListener("keydown",e=>{const palette=document.getElementById("palette"),paletteOpen=palette.classList.contains("open");if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();paletteOpen?closePalette():openPalette();return}if(paletteOpen&&e.key==="Escape"){e.preventDefault();closePalette();return}if(paletteOpen&&e.key==="Tab"){const f=[...palette.querySelectorAll("button")].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}return}if(paletteOpen)return;if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&["1","2","3","4"].includes(e.key)){go(["case","inbox","playbooks","benchmark"][+e.key-1])}});
 document.getElementById("palette").addEventListener("click",e=>{if(e.target.id==="palette")closePalette()});
 
 function feed(m){const f=document.getElementById('feed');if(f)f.insertAdjacentHTML('afterbegin',`<div><b>●</b> ${m}</div>`)}
