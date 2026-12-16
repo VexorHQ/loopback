@@ -700,6 +700,25 @@ button:active{transform:scale(.965)}
  .thread>div::after,.thread>div:nth-child(odd)::after,.thread>div:nth-child(even)::after{display:block;left:-17px;right:auto;width:17px;animation:edgeFlowR 1.1s linear infinite}
 }
 @media(prefers-reduced-motion:reduce){.thread::before,.thread::after,.thread>div::before,.thread>div::after{animation:none}.thread::after{opacity:0}}
+
+/* v45 decision trace: fixed geometry, in-place animation only */
+.thread>div{animation:traceFade .5s var(--ease-out) both}
+.thread>div:nth-child(even){animation-name:traceFade}
+@keyframes traceFade{from{opacity:0}to{opacity:1}}
+.thread::after{animation:traceTravel 5.2s var(--ease-in-out) infinite}
+.thread>div::after{background:#8fd8ca;background-image:none;opacity:1;animation:none!important}
+.thread>div:nth-child(odd)::after{right:calc(-1 * (var(--trace-gap) - var(--node)/2));width:calc(var(--trace-gap) - var(--node)/2)}
+.thread>div:nth-child(even)::after{left:calc(-1 * (var(--trace-gap) - var(--node)/2));width:calc(var(--trace-gap) - var(--node)/2)}
+.thread>div::before{animation:nodeRing 2.8s var(--ease-in-out) infinite}
+.thread>div:nth-child(2)::before{animation-delay:.7s}.thread>div:nth-child(3)::before{animation-delay:1.4s}
+.thread>div:nth-child(4)::before{animation-delay:2.1s}.thread>div:nth-child(5)::before{animation-delay:2.8s}
+.thread>div:nth-child(odd)::before{right:calc(-1 * var(--trace-gap) - var(--node)/2)}
+.thread>div:nth-child(even)::before{left:calc(-1 * var(--trace-gap) - var(--node)/2)}
+@media(max-width:640px){
+ .thread>div::before,.thread>div:nth-child(odd)::before,.thread>div:nth-child(even)::before{left:-31px;right:auto}
+ .thread>div::after,.thread>div:nth-child(odd)::after,.thread>div:nth-child(even)::after{left:-17px;right:auto;width:17px}
+}
+@media(prefers-reduced-motion:reduce){.thread>div{animation:none}}
 </style></head><body data-view="case">
 <div id="scrollprog" aria-hidden="true"></div><div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -716,7 +735,7 @@ button:active{transform:scale(.965)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v44 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v45 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="392" height="392" aria-hidden="true"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
