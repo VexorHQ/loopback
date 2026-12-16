@@ -1,45 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Loopback — support agents that never solve it twice</title>
 <meta name="description" content="Resolved support cases become verified playbooks, checked for applicability before reuse.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f1e7;color:#1c1a16}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fffdf8;border-bottom:1px solid #e3d9c6;position:sticky;top:0;z-index:5}
-.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}.brand small{display:block;font-weight:500;font-size:12px;color:#6b6252}
-.logo{width:38px;height:38px;border-radius:10px;background:#0f766e;display:grid;place-items:center}
-nav{display:flex;gap:6px}nav button{min-height:44px;padding:0 14px;border:1px solid #ddd2bd;background:#fff;border-radius:999px;font:inherit;cursor:pointer}
-nav button.on{background:#1c1a16;color:#fff}
-main{max-width:1180px;margin:auto;padding:18px 16px 90px}
-.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.08;margin:8px 0}.hero p{color:#57503f;max-width:720px}
-.grid{display:grid;grid-template-columns:320px 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}nav{display:none}}
-.card{background:#fffdf8;border:1px solid #e3d9c6;border-radius:16px;padding:16px;margin-bottom:14px}
-.casebtn{width:100%;text-align:left;min-height:56px;border:1px solid #e3d9c6;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;cursor:pointer}
-.casebtn.on{border-color:#0f766e;box-shadow:inset 3px 0 #0f766e}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #999}
-.verified{color:#0f766e;border-color:#0f766e}.suggestion{color:#444}.stale{color:#b91c1c;border-color:#b91c1c}.risk{color:#92400e;border-color:#d97706}
-.strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#eef6f4;border:1px solid #bcd8d2;padding:6px 10px;border-radius:999px;font-size:13px}
-li{margin:6px 0}.ok{color:#0f766e;font-weight:700}.no{color:#b91c1c;font-weight:700}
-.actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary{min-height:48px;padding:0 18px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:#0f766e;color:#fff;border:0}.secondary{background:#fff;border:1px solid #999}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #e8dfcc;text-align:left}
-.bar{height:10px;background:#e8dfcc;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#0f766e}
-input,select{font-size:16px;min-height:48px;padding:0 12px;border:1px solid #cbbfa3;border-radius:12px;width:100%}
-.bottom{display:none}@media(max-width:820px){.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fffdf8;border-top:1px solid #e3d9c6;z-index:5}.bottom button{flex:1;min-height:60px;background:none;border:0;font:inherit}.bottom button.on{color:#0f766e;font-weight:800}}
-.toast{background:#1c1a16;color:#fff;padding:12px 16px;border-radius:12px;display:none;margin:12px 0}
-small{color:#6b6252}.hidden{display:none}
+:root{--bg:#f8fafc;--ink:#101828;--slate:#667085;--line:#e4e7ec;--indigo:#5b5cf0;--indigo-d:#4546d6;--mint:#0e9f82;--mint-bg:#e6f7f2;--amber:#b54708;--amber-bg:#fffaeb;--red:#d92d20;--red-bg:#fef3f2;--card:#fff;--r:20px;--shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer}button:active{transform:scale(.97)}button{transition:transform .12s ease-out,background .18s,border-color .18s,box-shadow .18s}
+:focus-visible{outline:3px solid rgba(91,92,240,.45);outline-offset:2px}
+/* app shell */
+.shell{display:grid;grid-template-columns:228px 1fr;min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;padding:20px 14px;border-right:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--indigo);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(91,92,240,.65);flex:none}
+.brand b{font-size:17px;letter-spacing:-.02em;display:block;line-height:1.15}
+.brand small{color:var(--slate);font-size:12px}
+.rail nav{display:flex;flex-direction:column;gap:4px}
+.rail nav button{display:flex;align-items:center;gap:11px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:#344054;font-weight:600;text-align:left}
+.rail nav button svg{flex:none}
+.rail nav button:hover{background:#eef0ff}
+.rail nav button.on{background:var(--ink);color:#fff}
+.rail .spacer{flex:1}
+.railfoot{background:#eef0ff;border-radius:16px;padding:14px;font-size:13px}
+.railfoot b{display:block;font-size:22px;letter-spacing:-.03em}
+.railfoot span{color:var(--slate)}
+main{min-width:0;padding:26px 28px 110px;max-width:1240px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-bg)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.04;letter-spacing:-.035em;margin:0 0 10px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero p{color:var(--slate);margin:0;max-width:560px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stat b{font-size:28px;letter-spacing:-.03em;display:block;line-height:1.1}
+.stat span{color:var(--slate);font-size:12.5px;font-weight:600}
+.stat.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat.hot span{color:#b8c0d4}.stat.hot b{color:#8bffdf}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
+.card h3{margin:20px 0 8px;font-size:13px;text-transform:none;color:var(--slate);font-weight:700;letter-spacing:.01em}
+.sub{color:var(--slate);font-size:13.5px;margin:0 0 14px}
+.casebtn{width:100%;text-align:left;min-height:64px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:9px;position:relative}
+.casebtn:hover{border-color:#c7c9ff;box-shadow:var(--shadow)}
+.casebtn.on{border-color:var(--indigo);background:#f4f4ff;box-shadow:inset 3px 0 var(--indigo)}
+.casebtn b{letter-spacing:-.01em}.casebtn small{color:var(--slate);display:block;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.verified{background:var(--mint-bg);color:#067a63}
+.pill.suggestion{background:#eef0ff;color:var(--indigo-d)}
+.pill.stale{background:var(--red-bg);color:var(--red)}
+.pill.risk{background:var(--amber-bg);color:var(--amber)}
+.casehead{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.ring{flex:none;text-align:center}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:#eaecf0}.ring .val{stroke:var(--indigo);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)}
+.ring b{display:block;font-size:19px;letter-spacing:-.02em;margin-top:-52px}
+.ring span{font-size:11px;color:var(--slate);font-weight:700;display:block;margin-top:22px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:#f2f4f7;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#344054}
+.chip b{color:var(--indigo-d)}
+.conds{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.conds li{display:flex;gap:10px;align-items:center;background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:550}
+.conds .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:800}
+.conds .ok .ic{background:var(--mint-bg);color:#067a63}
+.conds .no{color:var(--red)}.conds .no .ic{background:var(--red-bg);color:var(--red)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(s);width:26px;height:26px;flex:none;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary,.secondary{min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px}
+.primary{background:var(--indigo);color:#fff;border:0;box-shadow:0 10px 24px -8px rgba(91,92,240,.7)}
+.primary:hover{background:var(--indigo-d)}
+.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.secondary:hover{border-color:#c7c9ff}
+/* memory thread signature */
+.thread{position:relative;padding-left:26px;display:grid;gap:16px}
+.thread::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--indigo);border-radius:2px;opacity:.85}
+.thread div{position:relative}
+.thread div::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--indigo)}
+.thread b{display:block;letter-spacing:-.01em}
+.thread span{color:var(--slate);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--slate);font-size:12px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:13px 8px;border-bottom:1px solid #f2f4f7;vertical-align:middle}
+.bar{height:8px;background:#eaecf0;border-radius:99px;overflow:hidden;margin-top:7px;max-width:300px}
+.bar i{display:block;height:100%;background:var(--indigo);border-radius:99px}
+tr.win td{background:#f4f4ff}
+tr.win .bar i{background:var(--mint)}
+input{font-size:16px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;width:100%;background:#f9fafb;margin-bottom:14px}
+input:focus{outline:3px solid rgba(91,92,240,.35);background:#fff}
+.pbrow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #f2f4f7}
+.pbrow:last-child{border:0}.pbrow small{color:var(--slate);display:block;margin-top:3px}
+.confnum{font-size:22px;font-weight:800;letter-spacing:-.03em;text-align:right}
+.confnum span{display:block;font-size:11px;color:var(--slate);font-weight:700}
+.toast{background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;display:none;margin:0 0 16px;box-shadow:var(--shadow);font-weight:600}
+small{color:var(--slate)}.hidden{display:none}
+.bottom{display:none}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}.rail{display:none}
+ main{padding:18px 16px 118px}
+ .hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(3,1fr)}.stat{padding:13px}.stat b{font-size:22px}
+ .bottom{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;background:rgba(16,24,40,.92);backdrop-filter:blur(20px) saturate(180%);border-radius:22px;padding:7px;box-shadow:0 18px 40px -12px rgba(16,24,40,.55)}
+ .bottom button{flex:1;min-height:54px;background:none;border:0;border-radius:16px;color:#b8c0d4;font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .bottom button.on{background:#fff;color:var(--ink)}
+ .casehead{gap:10px}
+ table{font-size:13px}td,th{padding:10px 5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span>Loopback<small>Verified fixes, reused safely</small></span></div>
-<nav id="nav"></nav></header>
+<div class="shell">
+<aside class="rail">
+ <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span><b>Loopback</b><small>Verified fixes, reused safely</small></span></div>
+ <nav id="nav" aria-label="Primary"></nav>
+ <div class="spacer"></div>
+ <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span></div>
+</aside>
 <main>
-<section class="hero"><h1>Never solve the same support case twice.</h1>
-<p>When a case is resolved, Loopback turns the fix into a reusable playbook — and checks whether it applies before an agent uses it. Seeded demo data, labelled honestly; Meko datapack connects next.</p></section>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<section id="view-case"></section>
-<section id="view-inbox" class="hidden"></section>
-<section id="view-playbooks" class="hidden"></section>
-<section id="view-benchmark" class="hidden"></section>
-</main>
+ <div class="topbar"><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo · Meko next</span></div>
+ <section class="hero"><div>
+  <h1>Never solve the same case <em>twice.</em></h1>
+  <p>Resolved cases become verified playbooks. Before an agent reuses one, Loopback checks it still applies — scope, version, cause. Seeded demo data, labelled honestly.</p>
+ </div><div class="stats">
+  <div class="stat hot"><b>84%</b><span>Loopback success</span></div>
+  <div class="stat"><b>7.4m</b><span>avg resolution</span></div>
+  <div class="stat"><b>1</b><span>harmful / stale</span></div>
+ </div></section>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ <section id="view-case"></section>
+ <section id="view-inbox" class="hidden"></section>
+ <section id="view-playbooks" class="hidden"></section>
+ <section id="view-benchmark" class="hidden"></section>
+</main></div>
 <div class="bottom" id="bottom"></div>
 <script>
+const icons={case:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',inbox:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>',playbooks:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg>',benchmark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
 const cases=[
 {id:"C-1042",title:"SSO login loops back to sign-in",product:"Acme Cloud",version:"4.2",repeat:true,risk:"Medium",playbook:{title:"Clear stale IdP session + rotate SAML cert",state:"Verified",conf:92,source:"C-0971",scope:"Acme Cloud 4.x",verified:"2 successful outcomes",fresh:"Verified 6 days ago",steps:["Confirm IdP clock skew under 2 minutes","Clear stale IdP session for the workspace","Rotate SAML signing certificate","Ask user to sign in in a private window"],conds:[["Product matches Acme Cloud",1],["Version 4.2 in scope 4.x",1],["Error is redirect loop, not invalid password",1],["IdP is SAML, not OIDC",1]]}},
 {id:"C-1043",title:"SSO fails: invalid password after reset",product:"Acme Cloud",version:"4.2",repeat:false,risk:"Low",playbook:{title:"Clear stale IdP session + rotate SAML cert",state:"Suggestion",conf:41,source:"C-0971",scope:"Acme Cloud 4.x",verified:"Near-miss: different cause",fresh:"Verified 6 days ago",steps:["Do not reuse: symptom differs"],conds:[["Product matches",1],["Version in scope",1],["Error is redirect loop",0],["IdP is SAML",1]]}},
@@ -48,24 +144,38 @@ const cases=[
 ];
 let cur=cases[0],view="case";
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
-function nav(el){el.innerHTML=views.map(v=>`<button class="${view===v[0]?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join("")}
-function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));nav(document.getElementById("bottom"));window.scrollTo(0,0)}
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4000)}
-function outcome(worked){const before=cur.playbook.conf;cur.playbook.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));if(worked&&cur.playbook.state==="Suggestion")cur.playbook.state="Verified";render();toast(`Outcome recorded. Confidence ${before}% → ${cur.playbook.conf}%. Playbook evidence updated, steps not silently rewritten.`)}
+function nav(el){el.innerHTML=views.map(v=>`<button class="${view===v[0]?'on':''}" aria-current="${view===v[0]}" onclick="go('${v[0]}')">${icons[v[0]]}${v[1]}</button>`).join("")}
+function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));nav(document.getElementById("bottom"));window.scrollTo({top:0,behavior:"smooth"})}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4500)}
+function outcome(worked){const before=cur.playbook.conf;cur.playbook.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));if(worked&&cur.playbook.state==="Suggestion")cur.playbook.state="Verified";render();toast(`Outcome recorded. Confidence ${before}% → ${cur.playbook.conf}%. Evidence updated — steps never silently rewritten.`)}
+function ring(p){const c=2*Math.PI*30;return `<div class="ring"><svg width="76" height="76" viewBox="0 0 76 76"><circle class="track" cx="38" cy="38" r="30" fill="none" stroke-width="8"/><circle class="val" cx="38" cy="38" r="30" fill="none" stroke-width="8" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg><b>${p}%</b><span>CONFIDENCE</span></div>`}
 function render(){
-document.getElementById("view-case").innerHTML=`<div class="grid"><div class="card"><h2>Inbox</h2>${cases.map(c=>`<button class="casebtn ${c===cur?'on':''}" onclick="cur=cases.find(x=>x.id==='${c.id}');render()"><b>${c.id}</b> ${c.title}<br><small>${c.product} ${c.version} · Risk ${c.risk}${c.repeat?" · Repeat":""}</small></button>`).join("")}</div>
-<div><div class="card"><span class="badge ${cur.playbook.state.toLowerCase()}">${cur.playbook.state}</span> <span class="badge risk">Risk ${cur.risk}</span>
-<h2>${cur.id}: ${cur.title}</h2><div class="strip"><span class="chip">Meko stored: source case ${cur.playbook.source}</span><span class="chip">Retrieved: playbook v3</span><span class="chip">Scope: ${cur.playbook.scope}</span><span class="chip">${cur.playbook.fresh}</span></div>
-<h3>Recommended fix — ${cur.playbook.title}</h3><p>Confidence <b>${cur.playbook.conf}%</b> · ${cur.playbook.verified}. Verified means ≥2 successful outcomes in scope.</p>
-<h3>Applicability check</h3><ul>${cur.playbook.conds.map(c=>`<li class="${c[1]?'ok':'no'}">${c[1]?"✓":"✕"} ${c[0]}</li>`).join("")}</ul>
-<h3>Cited steps</h3><ol>${cur.playbook.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-<div class="actions"><button class="primary" onclick="outcome(true)">Approve &amp; mark worked</button><button class="secondary" onclick="outcome(false)">Reject / correct suggestion</button></div>
+const p=cur.playbook,matched=p.conds.filter(c=>c[1]).length;
+document.getElementById("view-case").innerHTML=`<div class="grid">
+<div class="card"><h2>Inbox</h2><p class="sub">Repeats are matched to memory first.</p>${cases.map(c=>`<button class="casebtn ${c===cur?'on':''}" onclick="cur=cases.find(x=>x.id==='${c.id}');render()"><b>${c.id} · ${c.title}</b><small>${c.product} ${c.version} · Risk ${c.risk}${c.repeat?" · Repeat":" · New"}</small></button>`).join("")}</div>
+<div>
+<div class="card"><div class="casehead"><div><span class="pill ${p.state.toLowerCase()}">${p.state}</span> <span class="pill risk">Risk ${cur.risk}</span>
+<h2 style="margin-top:12px;font-size:23px">${cur.id}: ${cur.title}</h2>
+<div class="strip"><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">${p.fresh}</span></div></div>${ring(p.conf)}</div>
+<h3>Recommended fix</h3><p style="margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em">${p.title}</p>
+<p class="sub" style="margin-top:6px">${p.verified}. “Verified” means ≥2 successful outcomes inside scope.</p>
+<h3>Applicability check · ${matched}/${p.conds.length} matched</h3>
+<ul class="conds">${p.conds.map(c=>`<li class="${c[1]?'ok':'no'}"><span class="ic">${c[1]?"✓":"✕"}</span>${c[0]}</li>`).join("")}</ul>
+<h3>Cited steps</h3><ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+<div class="actions"><button class="primary" onclick="outcome(true)">Approve &amp; mark worked</button><button class="secondary" onclick="outcome(false)">Reject / correct</button></div>
 <p><small>Risky actions wait for human approval. Rejecting lowers confidence visibly and flags the playbook for a lead.</small></p></div>
-<div class="card"><h3>Decision trace</h3><p>Triage → Memory retrieved ${cur.playbook.source} → condition check ${cur.playbook.conds.filter(c=>c[1]).length}/${cur.playbook.conds.length} matched → proposal cited → approval gate → outcome updates evidence.</p></div></div></div>`;
-document.getElementById("view-inbox").innerHTML=`<div class="card"><h2>Inbox</h2><input aria-label="Search cases" placeholder="Search cases…" oninput="document.querySelectorAll('.row').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><table><tr><th>Case</th><th>Product</th><th>Risk</th><th>Playbook</th></tr>${cases.map(c=>`<tr class="row"><td><b>${c.id}</b> ${c.title}</td><td>${c.product} ${c.version}</td><td>${c.risk}</td><td>${c.playbook.state} ${c.playbook.conf}%</td></tr>`).join("")}</table></div>`;
-document.getElementById("view-playbooks").innerHTML=`<div class="card"><h2>Playbooks</h2>${cases.map(c=>`<p><span class="badge ${c.playbook.state.toLowerCase()}">${c.playbook.state}</span> <b>${c.playbook.title}</b><br><small>Scope ${c.playbook.scope} · source ${c.playbook.source} · ${c.playbook.fresh} · confidence ${c.playbook.conf}%</small></p>`).join("")}<p><small>Private → shared only after verification. Stale playbooks are retired, not copied.</small></p></div>`;
+<div class="card"><h2>Decision trace</h2><p class="sub">Every reuse leaves a thread an auditor can follow.</p>
+<div class="thread">
+<div><b>Triage</b><span>${cur.id} classified · ${cur.product} ${cur.version} · risk ${cur.risk}</span></div>
+<div><b>Memory retrieved</b><span>Source case ${p.source} from the shared datapack</span></div>
+<div><b>Condition check</b><span>${matched}/${p.conds.length} applicability conditions matched</span></div>
+<div><b>Proposal cited</b><span>Steps shown with provenance, nothing invented</span></div>
+<div><b>Approval gate → outcome</b><span>Human decides; the result updates playbook evidence</span></div>
+</div></div></div></div>`;
+document.getElementById("view-inbox").innerHTML=`<div class="card"><h2>Inbox</h2><p class="sub">Search seeded cases.</p><input aria-label="Search cases" placeholder="Search cases…" oninput="document.querySelectorAll('.row').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><table><tr><th>Case</th><th>Product</th><th>Risk</th><th>Playbook</th></tr>${cases.map(c=>`<tr class="row"><td><b>${c.id}</b> ${c.title}</td><td>${c.product} ${c.version}</td><td>${c.risk}</td><td><span class="pill ${c.playbook.state.toLowerCase()}">${c.playbook.state}</span> ${c.playbook.conf}%</td></tr>`).join("")}</table></div>`;
+document.getElementById("view-playbooks").innerHTML=`<div class="card"><h2>Playbooks</h2><p class="sub">Private → shared only after verification. Stale playbooks are retired, not copied.</p>${cases.map(c=>`<div class="pbrow"><div><span class="pill ${c.playbook.state.toLowerCase()}">${c.playbook.state}</span> <b>${c.playbook.title}</b><small>Scope ${c.playbook.scope} · source ${c.playbook.source} · ${c.playbook.fresh}</small></div><div class="confnum">${c.playbook.conf}%<span>CONFIDENCE</span></div></div>`).join("")}</div>`;
 const bench=[["Stateless agent",46,18.2,4200,9],["Plain RAG",63,12.6,3100,6],["Loopback",84,7.4,1900,1]];
-document.getElementById("view-benchmark").innerHTML=`<div class="card"><h2>Benchmark — held-out, frozen set</h2><p>n=20 seeded held-out cases, same knowledge access disclosed per system. Seed data, not real customers. Primary metric: resolution success.</p><table><tr><th>System</th><th>Success</th><th>Minutes</th><th>Tokens</th><th>Harmful/stale</th></tr>${bench.map(b=>`<tr><td><b>${b[0]}</b><div class="bar"><i style="width:${b[1]}%"></i></div></td><td>${b[1]}%</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join("")}</table><p><small>Methodology: seed/memory cases kept separate from evaluation to avoid leakage; near-miss and stale-version cases included.</small></p></div>`;
+document.getElementById("view-benchmark").innerHTML=`<div class="card"><h2>Benchmark — held-out, frozen set</h2><p class="sub">n=20 seeded held-out cases, same knowledge access disclosed per system. Seed data, not real customers. Primary metric: resolution success.</p><table><tr><th>System</th><th>Success</th><th>Minutes</th><th>Tokens</th><th>Harmful/stale</th></tr>${bench.map(b=>`<tr class="${b[0]==='Loopback'?'win':''}"><td><b>${b[0]}</b><div class="bar"><i style="width:${b[1]}%"></i></div></td><td><b>${b[1]}%</b></td><td>${b[2]}</td><td>${b[3].toLocaleString()}</td><td>${b[4]}</td></tr>`).join("")}</table><p><small>Methodology: seed/memory cases kept separate from evaluation to avoid leakage; near-miss and stale-version cases included.</small></p></div>`;
 go(view)}
 render();
 </script></body></html>
