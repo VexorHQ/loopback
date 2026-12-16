@@ -1,6 +1,6 @@
 # Loopback proof report
 
-Generated 2026-12-16T17:11:12+00:00 by `python3 proof.py` (stdlib only, no key, no network).
+Generated 2026-12-16T17:16:41+00:00 by `python3 proof.py` (stdlib only, no key, no network).
 Input hashes: meko-proof.json `31c226bbb4343300` · eval-recall-v2.json `9551611e4943bda7`
 
 Seeded demo data in a real Meko datapack. No pilot users claimed.
@@ -24,5 +24,7 @@ Seeded demo data in a real Meko datapack. No pilot users claimed.
 - PASS holdout2 expanded recomputed 10/12 — headline 10/12 Wilson95 55%-95%
 - PASS misses published, not hidden — 12 miss rows in raw JSON
 - PASS tuned never blended with fresh — tuned 23/24 vs fresh raw 15/24 reported separately
+- PASS grounded abstention: 0 wrong playbooks in 48 raw rows — raw wrong=0/48; expansion wrong=1 (rerank 0.993) — expansion stays behind ambiguity guard
+- PASS abstention is the failure mode, not hallucination — 11 misses declined (NONE) across 60 rows; 8 correct hits under rerank 0.5, so no rerank threshold is claimed
 
-Verdict: 10/10 checks pass. Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace.
+Verdict: 12/12 checks pass. Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace. Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows.

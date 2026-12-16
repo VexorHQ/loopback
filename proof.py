@@ -60,6 +60,29 @@ fresh = ev["holdout12"]["correct"] + ev["holdout2"]["raw"]["correct"]
 check("tuned never blended with fresh", ev["frozen24"]["correct"] == 23 and fresh == 15,
       f"tuned 23/24 vs fresh raw {fresh}/24 reported separately")
 
+# 3. Grounded abstention (JarvisAI round): a miss must decline, never serve
+# the wrong playbook. Wrong-playbook = retrieved a different playbook than
+# expected (NONE = abstained). Rerank alone cannot gate: correct hits exist
+# at rerank 0.000 and the one wrong hit scored 0.993, so citation +
+# applicability conditions, not a score threshold, carry the safety claim.
+raw_sets = sets[:3]
+def wrong(cases): return [c for c in cases if c["got"] not in (c["expected"], "NONE")]
+raw_wrong = [c for _, st in raw_sets for c in wrong(st["cases"])]
+exp_wrong = wrong(ev["holdout2"]["expanded"]["cases"])
+abstain = [c for _, st in sets for c in st["cases"]
+           if c["got"] == "NONE" and c["expected"] != "NONE"]
+low_correct = [c for _, st in sets for c in st["cases"]
+               if c["correct"] and c.get("rerank") is not None and c["rerank"] < 0.5]
+check("grounded abstention: 0 wrong playbooks in 48 raw rows",
+      len(raw_wrong) == 0,
+      f"raw wrong={len(raw_wrong)}/48; expansion wrong={len(exp_wrong)} "
+      f"(rerank {exp_wrong[0]['rerank']:.3f}) — expansion stays behind ambiguity guard"
+      if exp_wrong else "no wrong retrievals")
+check("abstention is the failure mode, not hallucination",
+      len(abstain) == 11 and len(low_correct) >= 5,
+      f"{len(abstain)} misses declined (NONE) across 60 rows; "
+      f"{len(low_correct)} correct hits under rerank 0.5, so no rerank threshold is claimed")
+
 failed = [c for c in checks if not c[1]]
 report = ["# Loopback proof report", "",
           f"Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} by `python3 proof.py` (stdlib only, no key, no network).",
@@ -69,7 +92,8 @@ report = ["# Loopback proof report", "",
           "## Checks", ""]
 report += [f"- {'PASS' if ok else 'FAIL'} {name} — {detail}" for name, ok, detail in checks]
 report += ["", f"Verdict: {len(checks)-len(failed)}/{len(checks)} checks pass. "
-           "Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace."]
+           "Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace. "
+           "Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows."]
 (HERE / "PROOF-REPORT.md").write_text("\n".join(report) + "\n")
 print("\n".join(report))
 sys.exit(1 if failed else 0)

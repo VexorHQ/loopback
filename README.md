@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=23
+Live: https://vexorhq.github.io/loopback/?v=24
 
 ## Judge proof run
 
@@ -95,3 +95,12 @@ dialog, Tab is trapped while it is open, Escape/close restores focus, and
 number shortcuts no longer fire behind the modal. Applicability check/cross
 marks are now SVG icons on dark high-contrast badges instead of text glyphs.
 Still seeded, no real users, pilot not run, submit waits for owner ACC.
+
+## v24 grounded abstention (JarvisAI round)
+
+Answers only with a cited memory or "I don't know", measured on the 60 real
+Meko eval rows: 0 wrong playbooks in 48 raw rows, 11/12 misses declined
+instead of guessing, 8 correct hits under rerank 0.5 — so no rerank
+threshold is claimed (the one wrong retrieval scored 0.993 and came from
+query expansion, which stays behind the ambiguity guard). proof.py now
+12/12 checks including both abstention checks.
