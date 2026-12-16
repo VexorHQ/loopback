@@ -158,6 +158,20 @@ select,textarea{font-size:16px;min-height:52px;padding:12px 14px;border:1px soli
 .prov{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.prov div{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px}.prov b{display:block;font-size:18px;letter-spacing:-.02em}.prov span{color:var(--slate);font-size:12px;font-weight:650}
 .calc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.calc label small{font-weight:700}.calc input{margin-top:6px}
 @media(max-width:640px){.calc{grid-template-columns:1fr}.prov{grid-template-columns:1fr 1fr}}
+
+/* v10 redesign: dark command center */
+:root{--bg:#070b14;--ink:#f2f6ff;--slate:#9fb0c7;--line:#22304a;--card:#0e1626;--indigo:#6d6bff;--indigo-d:#8b89ff;--shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(109,107,255,.28),transparent 60%),radial-gradient(700px 420px at 0% 110%,rgba(45,212,191,.14),transparent 55%),var(--bg)}
+.rail{background:rgba(9,14,25,.92);backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+.card,.stats,.live{background:rgba(14,22,38,.88);backdrop-filter:blur(14px)}
+.hero h1{font-size:58px;color:#fff}.hero h1 em{color:#8b89ff}
+.stat,.casebtn,.secondary,.mini,.chip,.prov div,select,textarea,input{background:#111c30;color:var(--ink)}
+.casebtn.on{background:#1b2447}.stat.hot{background:#6d6bff}.stat.hot span{color:#e6e6ff}
+.conds li{border-color:#1c2a44}td{border-color:#1c2a44}.pbrow{border-color:#1c2a44}
+tr.win td{background:#16224a}.bar{background:#22304a}
+.primary{background:#6d6bff}.primary:hover{background:#8b89ff}
+.topbar .live{color:var(--ink)} .menubtn{background:#6d6bff}
+@media(max-width:900px){.hero h1{font-size:38px}.topbar{background:transparent;backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="shell">
@@ -168,7 +182,7 @@ select,textarea{font-size:16px;min-height:52px;padding:12px 14px;border:1px soli
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v9 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v10 · Meko datapack live</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
