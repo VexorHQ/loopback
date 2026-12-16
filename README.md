@@ -118,3 +118,6 @@ hairline borders, minimal shadows, strict grid, sticky compact toolbar,
 measured-proof panel (metric + source + date), meta labels removed from the
 page. Guided tour is a visual spotlight over the real UI; demo video stays a
 plain player with no explanation copy.
+
+## v35 professional polish
+JarvisAI UI/UX critique applied: tighter typography/density (hero 54px max), 8px spacing grid, teal restricted to primary action + one proof value, pills replaced by standard 10px controls (status badges keep pill shape), plain-text topbar status, activity strip wraps on mobile.

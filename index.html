@@ -372,6 +372,43 @@ video.demo{border-radius:14px;border-color:var(--line);display:block}
 .activity>*{min-width:0}#activity-text{flex:1}.hero-actions button{white-space:nowrap}
 @media(max-width:900px){.eyebrow{white-space:nowrap;font-size:11px}.activity{max-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v35 professional polish — JarvisAI UI/UX: density, 8px grid, teal restraint, standard controls */
+:root{--r:12px}
+body{font-size:15px;line-height:1.5}
+.shell{grid-template-columns:240px minmax(0,1fr)}
+main{max-width:1200px;padding:24px 32px 80px}
+.topbar{margin:-24px -32px 16px;padding:12px 32px}
+.live{border:0;padding:4px 0;color:#8296af;font-size:13px;font-weight:600}
+.live .dot{background:#34d399}
+.activity{border-radius:10px;padding:10px 14px;margin-bottom:24px;font-size:13.5px}
+.hero{gap:32px;margin-bottom:24px}
+.hero-copy{padding:8px 0 0}
+.eyebrow{color:#8296af;font-size:11.5px;margin-bottom:12px}
+.hero h1{font-size:clamp(40px,4.4vw,54px);line-height:1.04;letter-spacing:-.04em;font-weight:680;max-width:560px}
+.hero h1 em{color:inherit;font-style:normal}
+.hero p.lede{font-size:16px;line-height:1.55;max-width:540px;margin-top:16px}
+.hero-actions{margin-top:24px}
+.primary,.secondary,.mini{border-radius:10px;min-height:48px}
+.proofpanel{border-radius:12px;padding:20px}
+.proofrow{padding:12px 0;grid-template-columns:88px 1fr}
+.proofrow b{font-size:26px;color:#e6edf6}
+.proofrow:first-of-type b{color:var(--accent)}
+.tourbar{border-radius:12px;top:65px;margin-bottom:16px}
+.card{border-radius:12px;padding:24px;margin-bottom:16px}
+.card h2{font-size:19px}
+.casebtn{border-radius:10px}
+.chip{border-radius:6px;padding:5px 9px;font-size:12.5px}
+.badge{border-radius:999px}
+input,select,textarea{border-radius:10px}
+.rail nav button{border-radius:10px;min-height:46px}
+.railfoot{border-radius:12px}
+.logo{border-radius:10px}
+::selection{background:rgba(45,212,191,.35)}
+@media(max-width:900px){main{padding:16px 16px 56px}.topbar{margin:-16px -16px 16px;padding:10px 16px}.hero h1{font-size:38px}.tourbar{top:61px}.card{padding:18px;border-radius:12px}}
+@media(max-width:480px){.hero h1{font-size:34px}.proofrow{grid-template-columns:76px 1fr;padding:10px 0}.proofrow b{font-size:22px}}
+.activity{flex-wrap:wrap;row-gap:2px}#activity-text{white-space:normal;overflow:visible;text-overflow:clip}
+.activity{width:100%;box-sizing:border-box}
 </style></head><body>
 <div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -381,7 +418,7 @@ video.demo{border-radius:14px;border-color:var(--line);display:block}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v34 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v35 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy">
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
