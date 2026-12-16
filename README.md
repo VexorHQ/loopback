@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=24
+Live: https://vexorhq.github.io/loopback/?v=25
 
 ## Judge proof run
 
@@ -104,3 +104,10 @@ instead of guessing, 8 correct hits under rerank 0.5 — so no rerank
 threshold is claimed (the one wrong retrieval scored 0.993 and came from
 query expansion, which stays behind the ambiguity guard). proof.py now
 12/12 checks including both abstention checks.
+
+## v25 submission pack
+
+JarvisAI round: submission is the blocker, not building. `SUBMISSION.md`
+holds paste-ready HackerEarth fields (tagline, demo, repo, 71s video,
+real-Meko usage, proof.py evidence, honest limits) plus a pre-submit
+checklist. Not submitted; owner ACC required.
