@@ -749,6 +749,38 @@ button:active{transform:scale(.965)}
  .thread::after{animation:none;opacity:0}
  .thread>div::before,.thread>div::after{animation:none}
 }
+
+/* v47 decision trace: solid connectors that visibly meet the node centre.
+   The dashed connector read as disconnected (transparent dash segment at
+   the node, moving with the flow). Now: solid line card-edge -> spine,
+   light sweep for motion, node has a filled core so the line lands on it. */
+.thread>div::after{height:2px;opacity:1;background-color:#8fd8ca;
+ background-image:linear-gradient(90deg,transparent,#0d9488 45%,#5cc9b8 55%,transparent);
+ background-size:200% 100%;background-repeat:no-repeat}
+.thread>div:nth-child(odd)::after{animation:edgeSweepL 2.6s var(--ease-in-out) infinite}
+.thread>div:nth-child(even)::after{animation:edgeSweepR 2.6s var(--ease-in-out) infinite}
+@keyframes edgeSweepR{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
+@keyframes edgeSweepL{0%{background-position:-110% 0}55%,100%{background-position:110% 0}}
+.thread>div:nth-child(2)::after{animation-delay:.35s}
+.thread>div:nth-child(3)::after{animation-delay:.7s}
+.thread>div:nth-child(4)::after{animation-delay:1.05s}
+.thread>div:nth-child(5)::after{animation-delay:1.4s}
+.thread>div::before{background:radial-gradient(circle,#0d9488 0 2.6px,#fff 3.1px)}
+.thread>div:nth-child(odd)::before{animation:nodePopL .45s var(--ease-spring) both,nodeRing 2.8s var(--ease-in-out) infinite}
+.thread>div:nth-child(even)::before{animation:nodePopR .45s var(--ease-spring) both,nodeRing 2.8s var(--ease-in-out) infinite}
+@keyframes nodePopL{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes nodePopR{from{transform:translate(50%,-50%) scale(.4)}to{transform:translate(50%,-50%) scale(1)}}
+.thread>div:nth-child(2)::before{animation-delay:.08s,.7s}
+.thread>div:nth-child(3)::before{animation-delay:.16s,1.4s}
+.thread>div:nth-child(4)::before{animation-delay:.24s,2.1s}
+.thread>div:nth-child(5)::before{animation-delay:.32s,2.8s}
+@media(max-width:640px){
+ .thread>div::before,.thread>div:nth-child(odd)::before,.thread>div:nth-child(even)::before{animation-name:nodePopL,nodeRing}
+ .thread>div::after,.thread>div:nth-child(odd)::after,.thread>div:nth-child(even)::after{animation-name:edgeSweepR}
+}
+@media(prefers-reduced-motion:reduce){
+ .thread>div::before,.thread>div::after{animation:none}
+}
 </style></head><body data-view="case">
 <div id="scrollprog" aria-hidden="true"></div><div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -765,7 +797,7 @@ button:active{transform:scale(.965)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v46 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v47 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="392" height="392" aria-hidden="true"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
