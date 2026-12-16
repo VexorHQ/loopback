@@ -121,3 +121,6 @@ plain player with no explanation copy.
 
 ## v35 professional polish
 JarvisAI UI/UX critique applied: tighter typography/density (hero 54px max), 8px spacing grid, teal restricted to primary action + one proof value, pills replaced by standard 10px controls (status badges keep pill shape), plain-text topbar status, activity strip wraps on mobile.
+
+## v36 evidence-first workspace
+JarvisAI UI/UX round: unified tokens (#101318/#191e26/#2a313c/#63d6bd), one hierarchy across screens, anchor scroll offset under sticky bars, reduced-transparency and print styles. Seeded data, no pilot claimed.

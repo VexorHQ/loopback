@@ -409,6 +409,22 @@ input,select,textarea{border-radius:10px}
 @media(max-width:480px){.hero h1{font-size:34px}.proofrow{grid-template-columns:76px 1fr;padding:10px 0}.proofrow b{font-size:22px}}
 .activity{flex-wrap:wrap;row-gap:2px}#activity-text{white-space:normal;overflow:visible;text-overflow:clip}
 .activity{width:100%;box-sizing:border-box}
+
+/* v36 evidence-first workspace — JarvisAI tokens, one hierarchy everywhere */
+:root{--bg:#101318;--panel:#191e26;--panel2:#1e242e;--line:#2a313c;--ink:#f2f4f7;--slate:#9ba6b5;--accent:#63d6bd;--accent-d:#147d6b}
+body{background:var(--bg)}
+.rail{background:#141920}.railfoot{background:var(--panel)}
+.topbar{background:rgba(16,19,24,.9)}
+.activity{background:var(--panel);border-color:var(--line)}
+.card,.proofpanel{background:var(--panel);border-color:var(--line)}
+.casebtn,.secondary,.mini,.chip{background:var(--panel2)}
+.replybox,.evstat,.timeline div,.prov div,.life,.missbox,input,select,textarea{background:#141920}
+.card h2{font-size:18px;font-weight:650}.sub{max-width:72ch}
+.eyebrow,.card h3,.proofpanel h2,.navlabel{letter-spacing:.1em}
+[id]{scroll-margin-top:128px}
+button:active{transform:scale(.98)}
+@media(prefers-reduced-transparency:reduce){.topbar,.tourbar{backdrop-filter:none;background:var(--bg)}}
+@media print{.rail,.topbar,.tourbar,.hero-actions,.activity{display:none!important}.shell{display:block}main{max-width:none;padding:0}body{background:#fff;color:#111}.card,.proofpanel{break-inside:avoid;border-color:#ccc;background:#fff}.card h2,.hero h1,.proofrow b{color:#111}.sub,.hero p.lede{color:#333}}
 </style></head><body>
 <div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -418,7 +434,7 @@ input,select,textarea{border-radius:10px}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v35 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v36 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy">
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
