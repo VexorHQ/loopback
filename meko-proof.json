@@ -89,5 +89,19 @@
         "note": "KB empty, match_quality low, no guess"
       }
     ]
+  },
+  "correction_replay": {
+    "run_at": "2026-12-17T00:08+07:00",
+    "method": "Real Meko MCP memory_add -> memory_update -> memory_search paraphrase, datapack Loopback",
+    "teach": "Acme Cloud priority escalation window is 4 hours under support policy v1",
+    "update": "1 hour under support policy v2, superseding 4 hours v1",
+    "memory_id": "ba14f884-79be-45c9-ae12-1421ea26664b",
+    "held_out_query": "How fast must Acme Cloud priority cases be escalated?",
+    "retrieved_top": "1 hour under support policy v2 (updated memory)",
+    "score": 0.742,
+    "pass": true,
+    "created_at": "2026-12-16T17:08:19Z",
+    "updated_at": "2026-12-16T17:08:24Z",
+    "limits": "Seeded policy fact, n=1 correction; proves lifecycle mechanics, not pilot accuracy"
   }
 }
