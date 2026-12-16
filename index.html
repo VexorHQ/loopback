@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Loopback — support agents that never solve it twice</title>
 <meta name="description" content="Resolved support cases become verified playbooks, checked for applicability before reuse.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M19 12a7 7 0 1 1-2-4.9M19 4v4h-4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef1f6;--ink:#0b1220;--slate:#5b6b82;--line:#e2e8f0;--indigo:#4f46e5;--indigo-d:#4338ca;--mint:#166534;--mint-bg:#dcfce7;--amber:#b54708;--amber-bg:#fffaeb;--red:#d92d20;--red-bg:#fef3f2;--card:#fff;--r:16px;--shadow:0 1px 2px rgba(11,18,32,.05),0 12px 32px -18px rgba(11,18,32,.25)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -96,6 +98,17 @@ input:focus{outline:3px solid rgba(91,92,240,.35);background:#fff}
 .confnum span{display:block;font-size:11px;color:var(--slate);font-weight:700}
 .toast{background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;display:none;margin:0 0 16px;box-shadow:var(--shadow);font-weight:600}
 small{color:var(--slate)}.hidden{display:none}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablewrap table{min-width:520px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.pill.flagged{background:var(--amber-bg);color:var(--amber)}
+.rowbtn{background:none;border:0;padding:6px 0;min-height:44px;text-align:left;color:var(--ink);font-weight:600}
+.rowbtn:hover{color:var(--indigo-d);text-decoration:underline}
+.resetbtn{margin-top:12px;width:100%;min-height:44px;border-radius:10px;border:1px solid #26334d;background:none;color:#c3cede;font-weight:700}
+.resetbtn:hover{background:#182238;color:#fff}
+.gatenote{margin:12px 0 0;color:var(--amber);font-weight:650;font-size:13.5px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.emptyrow td{text-align:center;color:var(--slate);padding:22px 8px}
 .bottom{display:none}
 .menubtn,.closebtn{display:none}
 .scrim{display:none}
@@ -122,14 +135,14 @@ small{color:var(--slate)}.hidden{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="shell">
-<aside class="rail" id="sidebar" aria-label="Sidebar"><button class="closebtn" id="closebtn" aria-label="Close sidebar" onclick="closeSidebar()">×</button>
+<aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="closebtn" id="closebtn" aria-label="Close sidebar" onclick="closeSidebar()">×</button>
  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span><b>Loopback</b><small>Verified fixes, reused safely</small></span></div>
  <div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Primary"></nav>
  <div class="spacer"></div>
- <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span></div>
+ <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo · Meko next</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo · Meko next</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
@@ -147,49 +160,86 @@ small{color:var(--slate)}.hidden{display:none}
 <div class="scrim" id="scrim" onclick="closeSidebar()" aria-hidden="true"></div>
 <script>
 const icons={case:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',inbox:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>',playbooks:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg>',benchmark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
-const cases=[
-{id:"C-1042",title:"SSO login loops back to sign-in",product:"Acme Cloud",version:"4.2",repeat:true,risk:"Medium",playbook:{title:"Clear stale IdP session + rotate SAML cert",state:"Verified",conf:92,source:"C-0971",scope:"Acme Cloud 4.x",verified:"2 successful outcomes",fresh:"Verified 6 days ago",steps:["Confirm IdP clock skew under 2 minutes","Clear stale IdP session for the workspace","Rotate SAML signing certificate","Ask user to sign in in a private window"],conds:[["Product matches Acme Cloud",1],["Version 4.2 in scope 4.x",1],["Error is redirect loop, not invalid password",1],["IdP is SAML, not OIDC",1]]}},
-{id:"C-1043",title:"SSO fails: invalid password after reset",product:"Acme Cloud",version:"4.2",repeat:false,risk:"Low",playbook:{title:"Clear stale IdP session + rotate SAML cert",state:"Suggestion",conf:41,source:"C-0971",scope:"Acme Cloud 4.x",verified:"Near-miss: different cause",fresh:"Verified 6 days ago",steps:["Do not reuse: symptom differs"],conds:[["Product matches",1],["Version in scope",1],["Error is redirect loop",0],["IdP is SAML",1]]}},
-{id:"C-1044",title:"Export CSV times out over 50k rows",product:"Acme Reports",version:"2.8",repeat:true,risk:"High",playbook:{title:"Chunked export with signed download link",state:"Verified",conf:88,source:"C-0910",scope:"Acme Reports 2.x",verified:"3 successful outcomes",fresh:"Verified 2 days ago",steps:["Split export into 10k-row chunks","Generate signed link, 24h expiry","Notify requester when ready"],conds:[["Rows over 50k",1],["Version 2.8 in scope",1],["No PII columns selected",1]]}},
-{id:"C-1045",title:"Webhook retries duplicate invoices",product:"Acme Billing",version:"1.9",repeat:true,risk:"High",playbook:{title:"Idempotency key on invoice webhook",state:"Stale",conf:35,source:"C-0802",scope:"Acme Billing 1.7 only",verified:"Last verified 90 days ago",fresh:"Stale — version out of scope",steps:["Do not apply until re-verified for 1.9"],conds:[["Duplicate invoices seen",1],["Version 1.9 in scope 1.7",0]]}}
+const SEED_PLAYBOOKS={
+sso:{id:"sso",title:"Clear stale IdP session + rotate SAML cert",state:"Verified",conf:92,successes:2,source:"C-0971",scope:"Acme Cloud 4.x",fresh:"Verified 6 days ago",flagged:false,steps:["Confirm IdP clock skew under 2 minutes","Clear stale IdP session for the workspace","Rotate SAML signing certificate","Ask user to sign in in a private window"]},
+export:{id:"export",title:"Chunked export with signed download link",state:"Verified",conf:88,successes:3,source:"C-0910",scope:"Acme Reports 2.x",fresh:"Verified 2 days ago",flagged:false,steps:["Split export into 10k-row chunks","Generate signed link, 24h expiry","Notify requester when ready"]},
+webhook:{id:"webhook",title:"Idempotency key on invoice webhook",state:"Stale",conf:35,successes:2,source:"C-0802",scope:"Acme Billing 1.7 only",fresh:"Stale — version out of scope",flagged:false,steps:["Do not apply until re-verified for 1.9"]}
+};
+const SEED_CASES=[
+{id:"C-1042",title:"SSO login loops back to sign-in",product:"Acme Cloud",version:"4.2",repeat:true,risk:"Medium",match:92,pb:"sso",conds:[["Product matches Acme Cloud",1],["Version 4.2 in scope 4.x",1],["Error is redirect loop, not invalid password",1],["IdP is SAML, not OIDC",1]]},
+{id:"C-1043",title:"SSO fails: invalid password after reset",product:"Acme Cloud",version:"4.2",repeat:false,risk:"Low",match:41,pb:"sso",conds:[["Product matches",1],["Version in scope",1],["Error is redirect loop",0],["IdP is SAML",1]]},
+{id:"C-1044",title:"Export CSV times out over 50k rows",product:"Acme Reports",version:"2.8",repeat:true,risk:"High",match:88,pb:"export",conds:[["Rows over 50k",1],["Version 2.8 in scope",1],["No PII columns selected",1]]},
+{id:"C-1045",title:"Webhook retries duplicate invoices",product:"Acme Billing",version:"1.9",repeat:true,risk:"High",match:35,pb:"webhook",conds:[["Duplicate invoices seen",1],["Version 1.9 in scope 1.7",0]]}
 ];
-let cur=cases[0],view="case";
+let playbooks,cases,cur,view="case",toastTimer=null;
+function seed(){playbooks=JSON.parse(JSON.stringify(SEED_PLAYBOOKS));cases=JSON.parse(JSON.stringify(SEED_CASES));cases.forEach(c=>c.playbook=playbooks[c.pb]);cur=cases[0]}
+seed();
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
-function nav(el){el.innerHTML=views.map(v=>`<button class="${view===v[0]?'on':''}" aria-current="${view===v[0]}" onclick="go('${v[0]}')">${icons[v[0]]}${v[1]}</button>`).join("")}
-function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));closeSidebar();window.scrollTo({top:0,behavior:"smooth"})}
-function openSidebar(){document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.getElementById("closebtn").focus()}
-function closeSidebar(){if(!document.body.classList.contains("navopen"))return;document.body.classList.remove("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","false")}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4500)}
-function outcome(worked){const before=cur.playbook.conf;cur.playbook.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));if(worked&&cur.playbook.state==="Suggestion")cur.playbook.state="Verified";render();toast(`Outcome recorded. Confidence ${before}% → ${cur.playbook.conf}%. Evidence updated — steps never silently rewritten.`)}
+function caseState(c){if(c.playbook.state==="Stale")return"Stale";return c.conds.every(x=>x[1])?"Verified":"Suggestion"}
+function gateReason(c){if(c.playbook.state==="Stale")return"Stale playbook — re-verify for this version before it can be approved.";if(!c.conds.every(x=>x[1]))return"Applicability conditions are not all met — this fix cannot be approved for this case.";return""}
+function nav(el){el.innerHTML=views.map(v=>`<button type="button" class="${view===v[0]?'on':''}"${view===v[0]?' aria-current="page"':''} onclick="go('${v[0]}')">${icons[v[0]]}${v[1]}</button>`).join("")}
+function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));closeSidebar();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function openCase(id){cur=cases.find(c=>c.id===id);render();go("case")}
+function openSidebar(){document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.querySelector("main").inert=true;document.getElementById("closebtn").focus()}
+function closeSidebar(){if(!document.body.classList.contains("navopen"))return;document.body.classList.remove("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","false");document.querySelector("main").inert=false;if(innerWidth<=900)document.getElementById("menubtn").focus()}
+document.addEventListener("keydown",e=>{
+ if(!document.body.classList.contains("navopen"))return;
+ if(e.key==="Escape"){closeSidebar();return}
+ if(e.key!=="Tab")return;
+ const f=[...document.querySelectorAll("#sidebar button")].filter(el=>el.offsetParent!==null);
+ if(!f.length)return;
+ const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+addEventListener("resize",()=>{if(innerWidth>900&&document.body.classList.contains("navopen")){document.body.classList.remove("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","false");document.querySelector("main").inert=false}});
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4500)}
+function outcome(worked){
+ if(cur.outcome)return;
+ const p=cur.playbook,before=p.conf;
+ if(worked&&gateReason(cur))return;
+ cur.outcome=worked?"worked":"rejected";
+ p.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));
+ if(worked){p.successes++;p.fresh="Verified just now";if(p.successes>=2&&p.state==="Suggestion")p.state="Verified"}
+ else{p.flagged=true;if(p.conf<50&&p.state==="Verified")p.state="Suggestion"}
+ render();
+ toast(`Outcome recorded for ${cur.id}. Playbook confidence ${before}% → ${p.conf}%. Evidence updated — steps never silently rewritten.`);
+}
+function resetDemo(){seed();view="case";render();go("case");toast("Demo reset to the seeded cases.")}
 function ring(p){const label=p>=80?"High match":p>=50?"Possible match":"Weak match";return `<div style="text-align:right;flex:none"><span class="pill ${p>=80?'verified':'suggestion'}">${label}</span><b style="display:block;font-size:22px;letter-spacing:-.02em;margin-top:6px">${p}% match</b><span style="font-size:11px;color:var(--slate);font-weight:700">APPLICABILITY</span></div>`}
 function render(){
-const p=cur.playbook,matched=p.conds.filter(c=>c[1]).length;
+const p=cur.playbook,matched=cur.conds.filter(c=>c[1]).length,gate=gateReason(cur),done=!!cur.outcome,state=caseState(cur);
 document.getElementById("view-case").innerHTML=`<div class="grid">
-<div class="card"><h2>Inbox</h2><p class="sub">Repeats are matched to memory first.</p>${cases.map(c=>`<button class="casebtn ${c===cur?'on':''}" onclick="cur=cases.find(x=>x.id==='${c.id}');render()"><b>${c.id} · ${c.title}</b><small>${c.product} ${c.version} · Risk ${c.risk}${c.repeat?" · Repeat":" · New"}</small></button>`).join("")}</div>
+<div class="card"><h2>Inbox</h2><p class="sub">Repeats are matched to memory first.</p>${cases.map(c=>`<button type="button" class="casebtn ${c===cur?'on':''}" aria-pressed="${c===cur}" onclick="cur=cases.find(x=>x.id==='${c.id}');render()"><b>${c.id} · ${c.title}</b><small>${c.product} ${c.version} · Risk ${c.risk}${c.repeat?" · Repeat":" · New"}${c.outcome?" · Outcome recorded":""}</small></button>`).join("")}</div>
 <div>
-<div class="card"><div class="casehead"><div><span class="pill ${p.state.toLowerCase()}">${p.state}</span> <span class="pill risk">Risk ${cur.risk}</span>
+<div class="card"><div class="casehead"><div><span class="pill ${state.toLowerCase()}">${state}</span> <span class="pill risk">Risk ${cur.risk}</span>${p.flagged?' <span class="pill flagged">Flagged for lead</span>':''}
 <h2 style="margin-top:12px;font-size:23px">${cur.id}: ${cur.title}</h2>
-<div class="strip"><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">${p.fresh}</span></div></div>${ring(p.conf)}</div>
+<div class="strip"><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">Confidence <b>${p.conf}%</b></span><span class="chip">${p.fresh}</span></div></div>${ring(cur.match)}</div>
 <h3>Recommended fix</h3><p style="margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em">${p.title}</p>
-<p class="sub" style="margin-top:6px">${p.verified}. “Verified” means ≥2 successful outcomes inside scope.</p>
-<h3>Applicability check · ${matched}/${p.conds.length} matched</h3>
-<ul class="conds">${p.conds.map(c=>`<li class="${c[1]?'ok':'no'}"><span class="ic">${c[1]?"✓":"✕"}</span>${c[0]}</li>`).join("")}</ul>
+<p class="sub" style="margin-top:6px">${p.successes} successful outcome${p.successes===1?"":"s"} inside scope. “Verified” means ≥2 successful outcomes inside scope.</p>
+<h3>Applicability check · ${matched}/${cur.conds.length} matched</h3>
+<ul class="conds">${cur.conds.map(c=>`<li class="${c[1]?'ok':'no'}"><span class="ic" aria-hidden="true">${c[1]?"✓":"✕"}</span>${c[0]}<span class="sr-only">${c[1]?"(matched)":"(not matched)"}</span></li>`).join("")}</ul>
 <h3>Cited steps</h3><ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-<div class="actions"><button class="primary" onclick="outcome(true)">Approve &amp; mark worked</button><button class="secondary" onclick="outcome(false)">Reject / correct</button></div>
+${gate&&!done?`<p class="gatenote">${gate}</p>`:""}
+${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this case (${cur.outcome}). Reset the demo to replay it.</p>`:""}
+<div class="actions"><button type="button" class="primary" ${gate||done?"disabled":""} onclick="outcome(true)">Approve &amp; mark worked</button><button type="button" class="secondary" ${done?"disabled":""} onclick="outcome(false)">Reject / correct</button></div>
 <p><small>Risky actions wait for human approval. Rejecting lowers confidence visibly and flags the playbook for a lead.</small></p></div>
 <div class="card"><h2>Decision trace</h2><p class="sub">Every reuse leaves a thread an auditor can follow.</p>
 <div class="thread">
 <div><b>Triage</b><span>${cur.id} classified · ${cur.product} ${cur.version} · risk ${cur.risk}</span></div>
 <div><b>Memory retrieved</b><span>Source case ${p.source} from the shared datapack</span></div>
-<div><b>Condition check</b><span>${matched}/${p.conds.length} applicability conditions matched</span></div>
+<div><b>Condition check</b><span>${matched}/${cur.conds.length} applicability conditions matched</span></div>
 <div><b>Proposal cited</b><span>Steps shown with provenance, nothing invented</span></div>
-<div><b>Approval gate → outcome</b><span>Human decides; the result updates playbook evidence</span></div>
+<div><b>Approval gate → outcome</b><span>${done?`Outcome recorded: ${cur.outcome}; playbook confidence now ${p.conf}%`:"Human decides; the result updates playbook evidence"}</span></div>
 </div></div></div></div>`;
-document.getElementById("view-inbox").innerHTML=`<div class="card"><h2>Inbox</h2><p class="sub">Search seeded cases.</p><input aria-label="Search cases" placeholder="Search cases…" oninput="document.querySelectorAll('.row').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><table><tr><th>Case</th><th>Product</th><th>Risk</th><th>Playbook</th></tr>${cases.map(c=>`<tr class="row"><td><b>${c.id}</b> ${c.title}</td><td>${c.product} ${c.version}</td><td>${c.risk}</td><td><span class="pill ${c.playbook.state.toLowerCase()}">${c.playbook.state}</span> ${c.playbook.conf}%</td></tr>`).join("")}</table></div>`;
-document.getElementById("view-playbooks").innerHTML=`<div class="card"><h2>Playbooks</h2><p class="sub">Private → shared only after verification. Stale playbooks are retired, not copied.</p>${cases.map(c=>`<div class="pbrow"><div><span class="pill ${c.playbook.state.toLowerCase()}">${c.playbook.state}</span> <b>${c.playbook.title}</b><small>Scope ${c.playbook.scope} · source ${c.playbook.source} · ${c.playbook.fresh}</small></div><div class="confnum">${c.playbook.conf}%<span>CONFIDENCE</span></div></div>`).join("")}</div>`;
+document.getElementById("view-inbox").innerHTML=`<div class="card"><h2>Inbox</h2><p class="sub">Search seeded cases. Tap a case to open it.</p><label class="sr-only" for="case-search">Search cases</label><input id="case-search" type="search" placeholder="Search cases…" oninput="filterCases(this.value)"><div class="tablewrap"><table><tr><th scope="col">Case</th><th scope="col">Product</th><th scope="col">Risk</th><th scope="col">Playbook</th></tr>${cases.map(c=>`<tr class="row"><td><button type="button" class="rowbtn" onclick="openCase('${c.id}')"><b>${c.id}</b> ${c.title}</button></td><td>${c.product} ${c.version}</td><td>${c.risk}</td><td><span class="pill ${caseState(c).toLowerCase()}">${caseState(c)}</span> ${c.match}% match</td></tr>`).join("")}<tr class="emptyrow" id="no-cases" hidden><td colspan="4">No cases match your search.</td></tr></table></div></div>`;
+const uniq=[...new Map(cases.map(c=>[c.playbook.id,c.playbook])).values()];
+document.getElementById("view-playbooks").innerHTML=`<div class="card"><h2>Playbooks</h2><p class="sub">Private → shared only after verification. Stale playbooks are retired, not copied.</p>${uniq.map(pb=>{const first=cases.find(c=>c.playbook===pb);return `<div class="pbrow"><div><span class="pill ${pb.state.toLowerCase()}">${pb.state}</span>${pb.flagged?' <span class="pill flagged">Flagged for lead</span>':''} <b>${pb.title}</b><small>Scope ${pb.scope} · source ${pb.source} · ${pb.successes} successful outcomes · ${pb.fresh}</small><button type="button" class="rowbtn" onclick="openCase('${first.id}')">Open ${first.id}</button></div><div class="confnum">${pb.conf}%<span>CONFIDENCE</span></div></div>`}).join("")}</div>`;
 const bench=[["Stateless agent",46,18.2,4200,9],["Plain RAG",63,12.6,3100,6],["Loopback",84,7.4,1900,1]];
-document.getElementById("view-benchmark").innerHTML=`<div class="card"><h2>Benchmark — held-out, frozen set</h2><p class="sub">n=20 seeded held-out cases, same knowledge access disclosed per system. Seed data, not real customers. Primary metric: resolution success.</p><table><tr><th>System</th><th>Success</th><th>Minutes</th><th>Tokens</th><th>Harmful/stale</th></tr>${bench.map(b=>`<tr class="${b[0]==='Loopback'?'win':''}"><td><b>${b[0]}</b><div class="bar"><i style="width:${b[1]}%"></i></div></td><td><b>${b[1]}%</b></td><td>${b[2]}</td><td>${b[3].toLocaleString()}</td><td>${b[4]}</td></tr>`).join("")}</table><p><small>Methodology: seed/memory cases kept separate from evaluation to avoid leakage; near-miss and stale-version cases included.</small></p></div>`;
-go(view)}
+document.getElementById("view-benchmark").innerHTML=`<div class="card"><h2>Benchmark — held-out, frozen set</h2><p class="sub">n=20 seeded held-out cases, same knowledge access disclosed per system. Seed data, not real customers. Primary metric: resolution success.</p><div class="tablewrap"><table><tr><th scope="col">System</th><th scope="col">Success</th><th scope="col">Minutes</th><th scope="col">Tokens</th><th scope="col">Harmful/stale</th></tr>${bench.map(b=>`<tr class="${b[0]==='Loopback'?'win':''}"><td><b>${b[0]}</b><div class="bar"><i style="width:${b[1]}%"></i></div></td><td><b>${b[1]}%</b></td><td>${b[2]}</td><td>${b[3].toLocaleString()}</td><td>${b[4]}</td></tr>`).join("")}</table></div><p><small>Methodology: seed/memory cases kept separate from evaluation to avoid leakage; near-miss and stale-version cases included.</small></p></div>`;
+views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==view));
+nav(document.getElementById("nav"));
+}
+function filterCases(q){q=q.trim().toLowerCase();let shown=0;document.querySelectorAll("#view-inbox .row").forEach(r=>{const hit=r.textContent.toLowerCase().includes(q);r.style.display=hit?"":"none";if(hit)shown++});document.getElementById("no-cases").hidden=shown>0}
 render();
 </script></body></html>
