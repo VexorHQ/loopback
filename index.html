@@ -289,6 +289,17 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 .tourbtns .primary{flex:1;min-height:52px}
 .tourbtns .mini{min-height:52px}
 @media(prefers-reduced-motion:reduce){.tourspot,.tourcard{transition:none}.tourspot::after,.tourdots i.now::after{animation:none}.tourdots i.now{background:#2dd4bf}}
+/* v33 miss replay & repair */
+.missq{font-size:clamp(19px,4.6vw,26px);font-weight:750;letter-spacing:-.02em;line-height:1.3;color:#fff;margin:10px 0 16px}
+.missgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.missbox{border-radius:18px;padding:16px;border:1px solid #263650;background:#0a1424}
+.missbox small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#8fa3bf;margin-bottom:8px}
+.missbox b{font-size:19px;color:#fff}
+.missbox.bad{border-color:#7f1d1d;background:#1c0d12}.missbox.bad b{color:#fda4af}
+.missbox.good{border-color:#134e4a;background:#07211e}.missbox.good b{color:#5eead4}
+.missarrow{align-self:center;font-size:22px;color:#2dd4bf}
+.missdots{display:flex;gap:6px;margin:16px 0 4px}.missdots i{flex:1;height:6px;border-radius:99px;background:#22304a}.missdots i.fixed{background:#2dd4bf}.missdots i.still{background:#fb7185}.missdots i.now{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:560px){.missgrid{grid-template-columns:1fr}.missarrow{transform:rotate(90deg);justify-self:center}}
 </style></head><body>
 <div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -298,7 +309,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v32 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v33 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
@@ -428,6 +439,11 @@ ${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this
 <div class="genbar"><span>Holdout12</span><div class="track"><div class="fill" style="width:67%"></div></div><b>6/12 &rarr; 8/12</b></div>
 <div class="genbar"><span>Holdout2 raw</span><div class="track"><div class="fill" style="width:75%"></div></div><b>9/12 &rarr; 9/12</b></div>
 <p><small>Honest limit: plain-language recall is better, not solved — half the fresh set still declines instead of guessing. Raw rows: <a href="eval-generalization-v26.json">eval-generalization-v26.json</a> · symptom cards in repo. Seeded data, no pilot claimed.</small></p></div>
+<div class="card" id="miss-replay"><h2>Miss replay &amp; repair — watch failures get fixed, or not</h2><p class="sub">JarvisAI round: replay the 9 fresh-holdout misses one by one. Each was written before the repair, retrieved <b>nothing</b> from real Meko, then symptom cards were added to the datapack and the same query re-ran. <b>3 repaired, 6 still decline</b> — unchanged failures shown, not hidden.</p>
+<div id="miss-stage" aria-live="polite"></div>
+<div class="missdots" id="miss-dots" aria-hidden="true"></div>
+<div class="tourbtns"><button type="button" class="mini" id="miss-back" onclick="missStep(missIdx-1)">Back</button><button type="button" class="primary" id="miss-next" onclick="missStep(missIdx+1)">Replay miss 1 of 9</button></div>
+<p><small>Recorded real Meko rows from eval-generalization-v26.json (holdout3 baseline → after symptom cards). Decline = &ldquo;I don&rsquo;t know&rdquo;, never a wrong playbook. Seeded data, no pilot claimed.</small></p></div>
 <div class="card" id="submission-pack"><h2>Submission pack — ready, awaiting owner ACC</h2><p class="sub">JarvisAI round: the blocker is no longer building, it is submitting. Every HackerEarth field is pre-written in SUBMISSION.md — tagline, live demo, repo, real-Meko usage, recomputable evidence, honest limits — with a pre-submit checklist. Nothing is submitted until the owner approves; deadline 18 Jan 2027 14:59 WIB.</p><div class="actions" style="position:static;background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none"><a class="mini" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="SUBMISSION.md">Read SUBMISSION.md</a></div><p><small>Seeded data, no pilot users claimed in the pack. Fresh holdouts 6/12 and 9/12 are stated plainly, not blended with tuned 23/24.</small></p></div>
 <div class="card"><h2>Judge live evaluation</h2><p class="sub">Ask your own support question. Loopback answers only from verified memory with provenance, or declines. Seeded playbooks in the real Meko datapack; no account, no fake users.</p><label for="judge-q"><small>Your support question</small></label><input id="judge-q" maxlength="140" placeholder="e.g. users loop back to sign-in after SAML login"><div class="actions"><button type="button" class="mini" onclick="judgeAsk()">Ask memory</button><button type="button" class="mini" onclick="exportAudit()">Download audit trail</button></div><div class="replybox" id="judge-out" aria-live="polite">Try: SSO redirect loop, CSV export timeout, duplicate webhook invoices — or anything else and watch it decline.</div>
 <h3>Adversarial governance</h3><div class="tablewrap"><table><tr><th scope="col">Attack</th><th scope="col">Gate</th><th scope="col">Result</th></tr>
@@ -473,6 +489,15 @@ function endTour(){clearTimeout(tourAuto);tourIdx=-1;document.getElementById("to
 addEventListener("resize",()=>{if(tourIdx>=0)tourPlace()});
 addEventListener("scroll",()=>{if(tourIdx>=0)requestAnimationFrame(tourPlace)},{passive:true});
 document.addEventListener("keydown",e=>{if(tourIdx>=0&&e.key==="Escape")endTour()});
+/* v33 miss replay */
+const MISSES=[{"q":"team members prove who they are then the app forgets them instantly","exp":"PB-SSO","after":"NONE","rerank":null},{"q":"signing in through our company portal bounces everyone to the first screen","exp":"PB-SSO","after":"NONE","rerank":null},{"q":"access granted for a second then we are outsiders again","exp":"PB-SSO","after":"NONE","rerank":null},{"q":"pulling twelve months of records into one file never finishes","exp":"PB-EXPORT","after":"NONE","rerank":null},{"q":"the big spreadsheet for auditors has been cooking all afternoon","exp":"PB-EXPORT","after":"NONE","rerank":null},{"q":"saving our full customer list to a file stalls every time","exp":"PB-EXPORT","after":"PB-EXPORT","rerank":0.9949},{"q":"one purchase shows up as two separate charges","exp":"PB-WEBHOOK","after":"PB-WEBHOOK","rerank":0.9987},{"q":"customers got billed again for the same order","exp":"PB-WEBHOOK","after":"PB-WEBHOOK","rerank":0.9996},{"q":"the payment system keeps sending the same notice and making copies","exp":"PB-WEBHOOK","after":"NONE","rerank":null}];
+let missIdx=-1;
+function missStep(i){if(i<-1||i>=MISSES.length)return;missIdx=i;const stage=document.getElementById("miss-stage"),dots=document.getElementById("miss-dots"),next=document.getElementById("miss-next"),back=document.getElementById("miss-back");
+dots.innerHTML=MISSES.map((m,j)=>`<i class="${j<=i?(m.after===m.exp?"fixed":"still"):""} ${j===i?"now":""}"></i>`).join("");
+back.disabled=i<0;next.textContent=i<0?"Replay miss 1 of 9":i===MISSES.length-1?"Replay again":`Next miss ${i+2} of 9`;if(i===MISSES.length-1)next.onclick=()=>missStep(-1);else next.onclick=()=>missStep(missIdx+1);
+if(i<0){stage.innerHTML="";return}
+const m=MISSES[i],fixed=m.after===m.exp;
+stage.innerHTML=`<span class="tourstep">MISS ${i+1} / 9 · EXPECTED ${m.exp}</span><p class="missq">&ldquo;${m.q}&rdquo;</p><div class="missgrid"><div class="missbox bad"><small>BEFORE REPAIR · REAL MEKO</small><b>Retrieved nothing</b><p class="sub">Declined — &ldquo;I don&rsquo;t know&rdquo;</p></div><div class="missarrow" aria-hidden="true">&rarr;</div><div class="missbox ${fixed?"good":"bad"}"><small>AFTER SYMPTOM CARDS · SAME QUERY</small><b>${fixed?m.after+" retrieved":"Still nothing"}</b><p class="sub">${fixed?"Rerank "+m.rerank+" · repaired":"Still declines — failure kept visible"}</p></div></div>`}
 function calcImpact(){const t=+document.getElementById('calc-tickets')?.value||0,m=+document.getElementById('calc-mins')?.value||0,c=+document.getElementById('calc-cost')?.value||0;const hrs=t*m/60;const el=document.getElementById('calc-out');if(el)el.textContent=`≈ ${hrs.toFixed(1)} agent-hours/month saved ≈ $${(hrs*c).toLocaleString(undefined,{maximumFractionDigits:0})}/month at your inputs.`}
 function ablate(k){const d={full:'Full Loopback: 84% success · 1 harmful/stale. Condition check + verified gate + retirement all on.',nocond:'No condition check: near-miss fixes get applied — success falls toward plain RAG (63%) and harmful/stale rises. The check is the moat, not retrieval.',nogate:'No verified gate: unverified suggestions promoted as trusted — wrong fixes spread to every agent. Gate = ≥2 in-scope outcomes.',noretire:'No stale retirement: version-scoped fixes keep firing after upgrades — stale applications return (benchmark stale slice: 75% refused correctly with retirement).'};document.getElementById('ablate-out').textContent=d[k]}
 render();calcImpact();ablate('full');
