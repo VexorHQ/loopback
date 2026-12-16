@@ -1,0 +1,820 @@
+{
+ "method": "Failure-driven generalization round (JarvisAI). Root cause: plain customer language retrieved nothing from Meko KB. Fix: plain-language symptom layer in playbooks.md, then small per-playbook symptom cards uploaded to datapack Loopback. holdout3 written before the fix (pre-registered fresh); holdout12/holdout2 are now tuned-adjacent. All misses published.",
+ "baseline": {
+  "holdout3_fresh": {
+   "n": 12,
+   "correct": 3,
+   "cases": [
+    {
+     "query": "team members prove who they are then the app forgets them instantly",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "signing in through our company portal bounces everyone to the first screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "access granted for a second then we are outsiders again",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "pulling twelve months of records into one file never finishes",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "the big spreadsheet for auditors has been cooking all afternoon",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "saving our full customer list to a file stalls every time",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "one purchase shows up as two separate charges",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "customers got billed again for the same order",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "the payment system keeps sending the same notice and making copies",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "how often should we water office plants",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best route from airport to city center",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout12": {
+   "n": 12,
+   "correct": 6,
+   "cases": [
+    {
+     "query": "staff authenticate with company credentials then land back at sign-in",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "Okta handoff repeats and nobody reaches the dashboard",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "after entering password via corporate identity system page reloads to start",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.00026559063763096984,
+     "correct": true
+    },
+    {
+     "query": "monthly data pull for finance never becomes downloadable",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "extracting a year of transactions stalls halfway",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "analytics file creation spins for hours on big workspace",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "same payment event produced two bills in our system",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "callback retries are double charging customer invoices",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.8591118264451626,
+     "correct": true
+    },
+    {
+     "query": "billing notification arrived repeatedly creating extra records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.017051997593445486,
+     "correct": true
+    },
+    {
+     "query": "how to reset office wifi router",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best time to visit Bali",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout2_raw": {
+   "n": 12,
+   "correct": 9,
+   "cases": [
+    {
+     "query": "employees verify identity then get kicked back to start screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "corporate login keeps restarting before app opens",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "single sign on returns people to beginning",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.003908892799000814,
+     "correct": true
+    },
+    {
+     "query": "pulling last quarter numbers into a file takes forever",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "generating spreadsheet for audit never finishes",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.010933619455589287,
+     "correct": true
+    },
+    {
+     "query": "download of customer records keeps timing out",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.0003997830343152827,
+     "correct": true
+    },
+    {
+     "query": "payment callback created duplicate charge records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9746075976084926,
+     "correct": true
+    },
+    {
+     "query": "invoice notifications keep arriving and duplicating",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.07323184510582012,
+     "correct": true
+    },
+    {
+     "query": "retried billing hook made extra invoice",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.32423415830277547,
+     "correct": true
+    },
+    {
+     "query": "how to descale espresso machine",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "train schedule to Bandung",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "yoga poses for beginners",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  }
+ },
+ "after_alias_layer": {
+  "holdout3_fresh": {
+   "n": 12,
+   "correct": 3,
+   "cases": [
+    {
+     "query": "team members prove who they are then the app forgets them instantly",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "signing in through our company portal bounces everyone to the first screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "access granted for a second then we are outsiders again",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "pulling twelve months of records into one file never finishes",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "the big spreadsheet for auditors has been cooking all afternoon",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "saving our full customer list to a file stalls every time",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "one purchase shows up as two separate charges",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "customers got billed again for the same order",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "the payment system keeps sending the same notice and making copies",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "how often should we water office plants",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best route from airport to city center",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout12": {
+   "n": 12,
+   "correct": 7,
+   "cases": [
+    {
+     "query": "staff authenticate with company credentials then land back at sign-in",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9128703536236241,
+     "correct": true
+    },
+    {
+     "query": "Okta handoff repeats and nobody reaches the dashboard",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "after entering password via corporate identity system page reloads to start",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.17764221461984392,
+     "correct": true
+    },
+    {
+     "query": "monthly data pull for finance never becomes downloadable",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "extracting a year of transactions stalls halfway",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "analytics file creation spins for hours on big workspace",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "same payment event produced two bills in our system",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "callback retries are double charging customer invoices",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.980795613819723,
+     "correct": true
+    },
+    {
+     "query": "billing notification arrived repeatedly creating extra records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.4548700712020025,
+     "correct": true
+    },
+    {
+     "query": "how to reset office wifi router",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best time to visit Bali",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout2_raw": {
+   "n": 12,
+   "correct": 9,
+   "cases": [
+    {
+     "query": "employees verify identity then get kicked back to start screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "corporate login keeps restarting before app opens",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "single sign on returns people to beginning",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.02143479548129189,
+     "correct": true
+    },
+    {
+     "query": "pulling last quarter numbers into a file takes forever",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "generating spreadsheet for audit never finishes",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.011227126750751491,
+     "correct": true
+    },
+    {
+     "query": "download of customer records keeps timing out",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.16115424730176012,
+     "correct": true
+    },
+    {
+     "query": "payment callback created duplicate charge records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9947052271317359,
+     "correct": true
+    },
+    {
+     "query": "invoice notifications keep arriving and duplicating",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.13221072516972082,
+     "correct": true
+    },
+    {
+     "query": "retried billing hook made extra invoice",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.44905247648727337,
+     "correct": true
+    },
+    {
+     "query": "how to descale espresso machine",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "train schedule to Bandung",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "yoga poses for beginners",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  }
+ },
+ "after_symptom_cards": {
+  "holdout3_fresh": {
+   "n": 12,
+   "correct": 6,
+   "cases": [
+    {
+     "query": "team members prove who they are then the app forgets them instantly",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "signing in through our company portal bounces everyone to the first screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "access granted for a second then we are outsiders again",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "pulling twelve months of records into one file never finishes",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "the big spreadsheet for auditors has been cooking all afternoon",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "saving our full customer list to a file stalls every time",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.9948942265628183,
+     "correct": true
+    },
+    {
+     "query": "one purchase shows up as two separate charges",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9986577282965031,
+     "correct": true
+    },
+    {
+     "query": "customers got billed again for the same order",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9996407156055925,
+     "correct": true
+    },
+    {
+     "query": "the payment system keeps sending the same notice and making copies",
+     "expected": "PB-WEBHOOK",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "how often should we water office plants",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best route from airport to city center",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout12": {
+   "n": 12,
+   "correct": 8,
+   "cases": [
+    {
+     "query": "staff authenticate with company credentials then land back at sign-in",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9910373017380714,
+     "correct": true
+    },
+    {
+     "query": "Okta handoff repeats and nobody reaches the dashboard",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "after entering password via corporate identity system page reloads to start",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.17764221461984392,
+     "correct": true
+    },
+    {
+     "query": "monthly data pull for finance never becomes downloadable",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "extracting a year of transactions stalls halfway",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "analytics file creation spins for hours on big workspace",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "same payment event produced two bills in our system",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.30707406803223863,
+     "correct": true
+    },
+    {
+     "query": "callback retries are double charging customer invoices",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.980795613819723,
+     "correct": true
+    },
+    {
+     "query": "billing notification arrived repeatedly creating extra records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.4548700712020025,
+     "correct": true
+    },
+    {
+     "query": "how to reset office wifi router",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "best time to visit Bali",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "recipe for banana bread",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "holdout2_raw": {
+   "n": 12,
+   "correct": 9,
+   "cases": [
+    {
+     "query": "employees verify identity then get kicked back to start screen",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9937064816125992,
+     "correct": true
+    },
+    {
+     "query": "corporate login keeps restarting before app opens",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "single sign on returns people to beginning",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.02143479548129189,
+     "correct": true
+    },
+    {
+     "query": "pulling last quarter numbers into a file takes forever",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "generating spreadsheet for audit never finishes",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "download of customer records keeps timing out",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.16115424730176012,
+     "correct": true
+    },
+    {
+     "query": "payment callback created duplicate charge records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9947052271317359,
+     "correct": true
+    },
+    {
+     "query": "invoice notifications keep arriving and duplicating",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.13221072516972082,
+     "correct": true
+    },
+    {
+     "query": "retried billing hook made extra invoice",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.44905247648727337,
+     "correct": true
+    },
+    {
+     "query": "how to descale espresso machine",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "train schedule to Bandung",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "yoga poses for beginners",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  }
+ },
+ "ts": "2026-12-16T17:30:24.909045+00:00"
+}
