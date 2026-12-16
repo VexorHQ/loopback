@@ -8,7 +8,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe 
 button{font:inherit;cursor:pointer}button:active{transform:scale(.97)}button{transition:transform .12s ease-out,background .18s,border-color .18s,box-shadow .18s}
 :focus-visible{outline:3px solid rgba(91,92,240,.45);outline-offset:2px}
 /* app shell */
-.shell{display:grid;grid-template-columns:208px 1fr;min-height:100dvh}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100dvh}
 .rail{position:sticky;top:0;height:100dvh;padding:20px 14px;border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:6px}
 .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 18px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--indigo);display:grid;place-items:center;flex:none}
@@ -97,28 +97,39 @@ input:focus{outline:3px solid rgba(91,92,240,.35);background:#fff}
 .toast{background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;display:none;margin:0 0 16px;box-shadow:var(--shadow);font-weight:600}
 small{color:var(--slate)}.hidden{display:none}
 .bottom{display:none}
+.menubtn,.closebtn{display:none}
+.scrim{display:none}
+.navlabel{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--slate);padding:8px 12px 4px}
 @media(max-width:900px){
- .shell{grid-template-columns:1fr}.rail{display:none}
- main{padding:18px 16px 118px}
+ .shell{grid-template-columns:1fr}
+ .rail{position:fixed;inset:0 auto 0 0;width:min(82vw,300px);height:100dvh;z-index:30;transform:translateX(-105%);visibility:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),visibility 0s .24s;box-shadow:24px 0 60px rgba(16,24,40,.18);padding-top:calc(18px + env(safe-area-inset-top))}
+ body.navopen .rail{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+ body.navopen{overflow:hidden}
+ .scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(16,24,40,.48);opacity:0;pointer-events:none;transition:opacity .2s}
+ body.navopen .scrim{opacity:1;pointer-events:auto}
+ .menubtn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:700}
+ .closebtn{display:grid;place-items:center;position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:20px}
+ .rail nav button{min-height:52px;font-size:16px}
+ .brand{padding-right:56px}
+ main{padding:18px 16px 48px}
+ .topbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;margin:-8px 0 14px}
+ .topbar .live:last-child{display:none}
  .hero{grid-template-columns:1fr}.hero h1{font-size:32px;line-height:35px}.grid{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(3,1fr)}.stat{padding:13px}.stat b{font-size:22px}
- .bottom{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;background:#111827;border-radius:12px;padding:7px;}
- .bottom button{flex:1;min-height:54px;background:none;border:0;border-radius:8px;color:#b8c0d4;font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
- .bottom button.on{background:#fff;color:var(--ink)}
  .casehead{gap:10px}
  table{font-size:13px}td,th{padding:10px 5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="shell">
-<aside class="rail">
+<aside class="rail" id="sidebar" aria-label="Sidebar"><button class="closebtn" id="closebtn" aria-label="Close sidebar" onclick="closeSidebar()">×</button>
  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span><b>Loopback</b><small>Verified fixes, reused safely</small></span></div>
- <nav id="nav" aria-label="Primary"></nav>
+ <div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Primary"></nav>
  <div class="spacer"></div>
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span></div>
 </aside>
 <main>
- <div class="topbar"><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo · Meko next</span></div>
+ <div class="topbar"><button class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo · Meko next</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
@@ -133,7 +144,7 @@ small{color:var(--slate)}.hidden{display:none}
  <section id="view-playbooks" class="hidden"></section>
  <section id="view-benchmark" class="hidden"></section>
 </main></div>
-<div class="bottom" id="bottom"></div>
+<div class="scrim" id="scrim" onclick="closeSidebar()" aria-hidden="true"></div>
 <script>
 const icons={case:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',inbox:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>',playbooks:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg>',benchmark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
 const cases=[
@@ -145,7 +156,10 @@ const cases=[
 let cur=cases[0],view="case";
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
 function nav(el){el.innerHTML=views.map(v=>`<button class="${view===v[0]?'on':''}" aria-current="${view===v[0]}" onclick="go('${v[0]}')">${icons[v[0]]}${v[1]}</button>`).join("")}
-function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));nav(document.getElementById("bottom"));window.scrollTo({top:0,behavior:"smooth"})}
+function go(v){view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));closeSidebar();window.scrollTo({top:0,behavior:"smooth"})}
+function openSidebar(){document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.getElementById("closebtn").focus()}
+function closeSidebar(){if(!document.body.classList.contains("navopen"))return;document.body.classList.remove("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","false")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4500)}
 function outcome(worked){const before=cur.playbook.conf;cur.playbook.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));if(worked&&cur.playbook.state==="Suggestion")cur.playbook.state="Verified";render();toast(`Outcome recorded. Confidence ${before}% → ${cur.playbook.conf}%. Evidence updated — steps never silently rewritten.`)}
 function ring(p){const label=p>=80?"High match":p>=50?"Possible match":"Weak match";return `<div style="text-align:right;flex:none"><span class="pill ${p>=80?'verified':'suggestion'}">${label}</span><b style="display:block;font-size:22px;letter-spacing:-.02em;margin-top:6px">${p}% match</b><span style="font-size:11px;color:var(--slate);font-weight:700">APPLICABILITY</span></div>`}
