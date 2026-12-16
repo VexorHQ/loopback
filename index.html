@@ -781,6 +781,35 @@ button:active{transform:scale(.965)}
 @media(prefers-reduced-motion:reduce){
  .thread>div::before,.thread>div::after{animation:none}
 }
+
+/* v48 decision trace: ONE calm motion. Four stacked animations (spine flow
+   + travelling dot + connector sweep + node ring) read as noise and made
+   the lines look like they drifted. Now: spine draws once, then a single
+   soft progress highlight glides down the spine and back. Connectors are
+   solid and static, ending under the node (node masks the endpoint, so
+   the line always lands exactly on the circle centre). Nodes pop once. */
+.thread::before{background:linear-gradient(180deg,#99d9cf,#c7d2fe);background-size:100% 100%;
+ animation:traceDraw46 .9s var(--ease-out) both}
+.thread::after{width:2px;height:72px;border-radius:2px;box-shadow:none;
+ background:linear-gradient(180deg,transparent,#0d9488 50%,transparent);
+ animation:traceGlide 5.6s var(--ease-in-out) .9s infinite alternate}
+@keyframes traceGlide{from{top:2px;opacity:.9}to{top:calc(100% - 74px);opacity:.9}}
+.thread>div::after{background:#a7ddd2;background-image:none;animation:none}
+.thread>div:nth-child(odd)::before{animation:nodePopL .45s var(--ease-spring) both}
+.thread>div:nth-child(even)::before{animation:nodePopR .45s var(--ease-spring) both}
+.thread>div:nth-child(2)::before{animation-delay:.08s}
+.thread>div:nth-child(3)::before{animation-delay:.16s}
+.thread>div:nth-child(4)::before{animation-delay:.24s}
+.thread>div:nth-child(5)::before{animation-delay:.32s}
+@media(max-width:640px){
+ .thread::after{left:10px}
+ .thread>div::before,.thread>div:nth-child(odd)::before,.thread>div:nth-child(even)::before{animation-name:nodePopL}
+}
+@media(prefers-reduced-motion:reduce){
+ .thread::before{animation:none}
+ .thread::after{animation:none;opacity:0}
+ .thread>div::before{animation:none}
+}
 </style></head><body data-view="case">
 <div id="scrollprog" aria-hidden="true"></div><div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -797,7 +826,7 @@ button:active{transform:scale(.965)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v47 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v48 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="392" height="392" aria-hidden="true"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
