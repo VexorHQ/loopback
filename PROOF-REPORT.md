@@ -1,7 +1,7 @@
 # Loopback proof report
 
-Generated 2026-12-16T17:39:27+00:00 by `python3 proof.py` (stdlib only, no key, no network).
-Input hashes: meko-proof.json `31c226bbb4343300` · eval-recall-v2.json `9551611e4943bda7`
+Generated 2026-12-16T17:48:59+00:00 by `python3 proof.py` (stdlib only, no key, no network).
+Input hashes: meko-proof.json `31c226bbb4343300` · eval-recall-v2.json `9551611e4943bda7` · eval-generalization-v26.json `01f7cf33f61e0707`
 
 Seeded demo data in a real Meko datapack. No pilot users claimed.
 
@@ -26,5 +26,9 @@ Seeded demo data in a real Meko datapack. No pilot users claimed.
 - PASS tuned never blended with fresh — tuned 23/24 vs fresh raw 15/24 reported separately
 - PASS grounded abstention: 0 wrong playbooks in 48 raw rows — raw wrong=0/48; expansion wrong=1 (rerank 0.993) — expansion stays behind ambiguity guard
 - PASS abstention is the failure mode, not hallucination — 11 misses declined (NONE) across 60 rows; 8 correct hits under rerank 0.5, so no rerank threshold is claimed
+- PASS regression floor holdout3_fresh >= 6/12 — holdout3_fresh 3->6/12 (floor 6)
+- PASS regression floor holdout12 >= 8/12 — holdout12 6->8/12 (floor 8)
+- PASS regression floor holdout2_raw >= 9/12 — holdout2_raw 9->9/12 (floor 9)
+- PASS regression gate: 0 wrong playbooks after symptom cards — 0 wrong of 36 rows; misses still decline, never guess
 
-Verdict: 12/12 checks pass. Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace. Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows.
+Verdict: 16/16 checks pass. Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace. Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows. Regression gate floors: holdout3_fresh 3->6/12 (floor 6); holdout12 6->8/12 (floor 8); holdout2_raw 9->9/12 (floor 9).

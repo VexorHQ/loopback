@@ -26,6 +26,7 @@ def check(name, ok, detail):
 
 proof, h1 = load("meko-proof.json")
 ev, h2 = load("eval-recall-v2.json")
+gen, h3 = load("eval-generalization-v26.json")
 
 # 1. Meko datapack state recorded from real calls
 check("datapack owner grant", proof.get("grant") == "owner", proof.get("datapack_id",""))
@@ -83,17 +84,38 @@ check("abstention is the failure mode, not hallucination",
       f"{len(abstain)} misses declined (NONE) across 60 rows; "
       f"{len(low_correct)} correct hits under rerank 0.5, so no rerank threshold is claimed")
 
+# 4. Failure-focused regression gate (JarvisAI v28): the plain-language
+# symptom-card fix must never silently regress. Floors are the measured
+# after-fix scores; any future datapack edit that drops a set below its
+# floor, or serves a wrong playbook, fails this run (exit 1).
+floors = {"holdout3_fresh": 6, "holdout12": 8, "holdout2_raw": 9}
+after = gen["after_symptom_cards"]; base = gen["baseline"]
+gate_rows = []
+for name, floor in floors.items():
+    cases = after[name]["cases"]
+    k = sum(1 for c in cases if c.get("correct"))
+    gate_rows.append(f"{name} {base[name]['correct']}->{k}/{len(cases)} (floor {floor})")
+    check(f"regression floor {name} >= {floor}/12",
+          k >= floor and k == after[name]["correct"] and k >= base[name]["correct"],
+          gate_rows[-1])
+gen_wrong = [c for name in floors for c in after[name]["cases"]
+             if c["got"] not in (c["expected"], "NONE")]
+check("regression gate: 0 wrong playbooks after symptom cards",
+      len(gen_wrong) == 0,
+      f"{len(gen_wrong)} wrong of 36 rows; misses still decline, never guess")
+
 failed = [c for c in checks if not c[1]]
 report = ["# Loopback proof report", "",
           f"Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} by `python3 proof.py` (stdlib only, no key, no network).",
-          f"Input hashes: meko-proof.json `{h1}` · eval-recall-v2.json `{h2}`", "",
+          f"Input hashes: meko-proof.json `{h1}` · eval-recall-v2.json `{h2}` · eval-generalization-v26.json `{h3}`", "",
           "Seeded demo data in a real Meko datapack. No pilot users claimed.", "",
           "| Set | Recomputed | Wilson 95% |", "|---|---|---|", *lines, "",
           "## Checks", ""]
 report += [f"- {'PASS' if ok else 'FAIL'} {name} — {detail}" for name, ok, detail in checks]
 report += ["", f"Verdict: {len(checks)-len(failed)}/{len(checks)} checks pass. "
            "Weak point stays visible: fresh-wording recall (6/12) is what a pilot must replace. "
-           "Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows."]
+           "Failure mode is abstention (declining), not wrong-playbook answers: 0/48 raw rows. "
+           "Regression gate floors: " + "; ".join(gate_rows) + "."]
 (HERE / "PROOF-REPORT.md").write_text("\n".join(report) + "\n")
 print("\n".join(report))
 sys.exit(1 if failed else 0)

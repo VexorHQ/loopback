@@ -38,7 +38,7 @@ browser.
 
 **Evidence judges can recompute:** `python3 proof.py` (stdlib only, no key,
 no network) recomputes every headline from raw rows and writes
-PROOF-REPORT.md — currently 12/12 checks pass, input hashes included.
+PROOF-REPORT.md — currently 16/16 checks pass, input hashes included.
 Fresh-wording recall is the weak point and is shown, not hidden: tuned
 frozen24 23/24 kept separate from fresh holdouts 6/12 and 9/12 raw
 (10/12 expanded). Grounded abstention: 0 wrong playbooks in 48 raw rows;
@@ -52,5 +52,5 @@ Loopback); video is a TTS-narrated draft.
 
 - [ ] Owner ACC to submit
 - [ ] Final video cut approved (or draft accepted as-is)
-- [ ] Live URL loads v25, repo public, proof.py passes from a fresh clone
+- [ ] Live URL loads v28, repo public, proof.py passes from a fresh clone
 - [ ] Fields above pasted, team/registration confirmed on HackerEarth

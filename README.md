@@ -103,9 +103,9 @@ Meko eval rows: 0 wrong playbooks in 48 raw rows, 11/12 misses declined
 instead of guessing, 8 correct hits under rerank 0.5 — so no rerank
 threshold is claimed (the one wrong retrieval scored 0.993 and came from
 query expansion, which stays behind the ambiguity guard). proof.py now
-12/12 checks including both abstention checks.
+16/16 checks including both abstention checks.
 
-## v25 submission pack
+## v28 submission pack
 
 JarvisAI round: submission is the blocker, not building. `SUBMISSION.md`
 holds paste-ready HackerEarth fields (tagline, demo, repo, 71s video,
