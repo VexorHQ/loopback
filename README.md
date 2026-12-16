@@ -127,3 +127,6 @@ JarvisAI UI/UX round: unified tokens (#101318/#191e26/#2a313c/#63d6bd), one hier
 
 ## v37 visual audit fixes
 JarvisAI UI/UX consulted; fixed mobile main column (240px -> full width), hero only on Case view, ledger/provenance overlap, tourbar clipping, tap targets. Playwright 320/390/1440 overflow 0.
+
+## v38 modern redesign + bug audit
+Fresh light identity (cool canvas, white cards, teal-indigo accent, dark proof panel + sidebar), replacing the dark command-center look. Full bug audit: render no longer wipes evidence/abstention/miss-replay/judge/fixture state, stale playbooks cannot be promoted, intake match reflects symptom check, fixtures stay frozen after intake/fork, fork persists with unique ids, calculator clamps negatives, palette 1-4 works, corrupt localStorage reseeds instead of crashing, judge input submits on Enter. Verified: Playwright 320/390/768/1440 overflow 0, tap targets >=44px, 76 buttons clicked with no page errors, proof.py 16/16.
