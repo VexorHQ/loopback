@@ -829,7 +829,7 @@ button:active{transform:scale(.965)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v49 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v50 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="524" height="600" aria-hidden="true" title="Loopback agent"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
@@ -1135,7 +1135,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventList
 var tick=false;function upd(){var h=document.documentElement;var max=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
 </script><script>
-/* v49: 3D AI agent character — pearl-shell robot with visor face, segmented arms,
+/* v50: 3D AI agent character, chunkier limbs + volume shading (JarvisAI rim/shadow advice) — pearl-shell robot with visor face, segmented arms,
    memory chips orbiting in depth, hologram base. Spring pointer physics (velocity
    carried, delta-time independent), idle look-around, blink, wave, tap = happy hop.
    Pauses offscreen/hidden; one static frame if reduced motion. No library. */
@@ -1158,7 +1158,7 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
  });
  /* orbiting memory chips: angle, radius, speed, hue kind, size */
  var chips=[];
- for(var i=0;i<7;i++)chips.push({a:i/7*Math.PI*2,r:176+(i%3)*20,sp:.35+(i%4)*.09,kind:i%3,s:.8+(i%3)*.22,ph:i*1.7});
+ for(var i=0;i<5;i++)chips.push({a:i/5*Math.PI*2+.6,r:196+(i%2)*18,sp:.3+(i%3)*.07,kind:i%3,s:.78+(i%2)*.18,ph:i*1.7});
  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
  function chip(c,t,front){
    var a=c.a+t*c.sp;
@@ -1185,19 +1185,38 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
    ctx.restore();
  }
  function limb(x1,y1,x2,y2,x3,y3,w){
-   /* two-segment arm with joint */
+   /* chunky two-segment arm: tapered, shoulder ball, joint, mitten hand */
    ctx.lineCap='round';
-   ctx.strokeStyle='#cbd5e1';ctx.lineWidth=w+7;
-   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();
-   var g=ctx.createLinearGradient(x1,y1,x3,y3);
-   g.addColorStop(0,'#ffffff');g.addColorStop(1,'#e2e8f0');
-   ctx.strokeStyle=g;ctx.lineWidth=w;
-   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();
-   ctx.fillStyle='#0d9488';ctx.beginPath();ctx.arc(x2,y2,w*.34,0,Math.PI*2);ctx.fill();
-   /* hand */
-   ctx.fillStyle='#f8fafc';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2.5;
-   ctx.beginPath();ctx.arc(x3,y3,w*.62,0,Math.PI*2);ctx.fill();ctx.stroke();
+   function seg(ax,ay,bx,by,ww){
+     ctx.strokeStyle='#b8c7da';ctx.lineWidth=ww+8;
+     ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+     var g=ctx.createLinearGradient(ax,ay-ww,bx,by+ww);
+     g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#eef4fb');g.addColorStop(1,'#c3d4e8');
+     ctx.strokeStyle=g;ctx.lineWidth=ww;
+     ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+     /* rim highlight along top edge */
+     ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=Math.max(3,ww*.18);
+     ctx.beginPath();ctx.moveTo(ax,ay-ww*.32);ctx.lineTo(bx,by-ww*.32);ctx.stroke();
+   }
+   seg(x1,y1,x2,y2,w); seg(x2,y2,x3,y3,w*.82);
+   /* shoulder ball */
+   var sg=ctx.createRadialGradient(x1-8,y1-10,4,x1,y1,w*.95);
+   sg.addColorStop(0,'#ffffff');sg.addColorStop(1,'#c9d9ec');
+   ctx.fillStyle=sg;ctx.beginPath();ctx.arc(x1,y1,w*.78,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='rgba(148,163,184,.6)';ctx.lineWidth=2.5;ctx.stroke();
+   ctx.fillStyle='#0d9488';ctx.beginPath();ctx.arc(x1,y1,w*.26,0,Math.PI*2);ctx.fill();
+   /* elbow joint */
+   ctx.fillStyle='#e8f0f9';ctx.beginPath();ctx.arc(x2,y2,w*.52,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='rgba(148,163,184,.55)';ctx.lineWidth=2.5;ctx.stroke();
+   ctx.fillStyle='#14b8a6';ctx.beginPath();ctx.arc(x2,y2,w*.2,0,Math.PI*2);ctx.fill();
+   /* mitten hand with thumb */
+   var hg2=ctx.createRadialGradient(x3-8,y3-10,4,x3,y3,w*.95);
+   hg2.addColorStop(0,'#ffffff');hg2.addColorStop(1,'#cfdeee');
+   ctx.fillStyle=hg2;ctx.strokeStyle='#b8c7da';ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.arc(x3,y3,w*.72,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.arc(x3+(x3>CX?-1:1)*w*.62,y3+w*.28,w*.34,0,Math.PI*2);ctx.fill();ctx.stroke();
    ctx.fillStyle='#14b8a6';ctx.beginPath();ctx.arc(x3,y3,w*.24,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(x3-4,y3-5,w*.1,0,Math.PI*2);ctx.fill();
  }
  var running=true,raf=0,last=0;
  function frame(now){
@@ -1233,13 +1252,6 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
    ctx.beginPath();ctx.ellipse(CX,baseY+30,96,20,0,0,Math.PI*2);ctx.stroke();
    ctx.restore();
    chips.forEach(function(c){chip(c,t,false)});
-   /* ---- arms (behind torso) ---- */
-   var wave=reduce?0:Math.sin(t*3.4)*(.16+waveBoost*.5);
-   /* right arm raised, waving */
-   limb(CX+80,bodyY-42,CX+146,bodyY-92+wave*30,CX+166,bodyY-168+wave*70,25);
-   /* left arm relaxed, holding pose */
-   var sway=reduce?0:Math.sin(t*1.5+1)*6;
-   limb(CX-80,bodyY-42,CX-140,bodyY+16+sway,CX-120,bodyY+82+sway,25);
    /* ---- torso ---- */
    ctx.save();
    ctx.shadowColor='rgba(15,23,42,.20)';ctx.shadowBlur=26;ctx.shadowOffsetY=14;
@@ -1248,6 +1260,11 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
    rr(CX-86,bodyY-80,172,176,58);ctx.fillStyle=tg;ctx.fill();
    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
    ctx.strokeStyle='rgba(148,163,184,.55)';ctx.lineWidth=2.5;ctx.stroke();
+   ctx.save();rr(CX-86,bodyY-80,172,176,58);ctx.clip();
+   var tsh=ctx.createLinearGradient(CX-86,0,CX+86,0);
+   tsh.addColorStop(0,'rgba(255,255,255,.55)');tsh.addColorStop(.35,'rgba(255,255,255,0)');
+   tsh.addColorStop(.8,'rgba(100,140,180,.10)');tsh.addColorStop(1,'rgba(71,105,150,.28)');
+   ctx.fillStyle=tsh;ctx.fillRect(CX-86,bodyY-80,172,176);ctx.restore();
    /* belly panel */
    rr(CX-56,bodyY-44,112,104,34);
    var bg=ctx.createLinearGradient(CX,bodyY-44,CX,bodyY+60);
@@ -1268,6 +1285,13 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
      rr(CX-bw/2,bodyY+30+bi*13,bw,6.5,3.25);ctx.fill();
    }
    ctx.restore();
+   /* ---- arms in front of torso so limbs read clearly ---- */
+   var wave=reduce?0:Math.sin(t*3.4)*(.16+waveBoost*.5);
+   limb(CX+84,bodyY-38,CX+148,bodyY-88+wave*26,CX+170,bodyY-162+wave*64,34);
+   var sway=reduce?0:Math.sin(t*1.5+1)*6;
+   limb(CX-84,bodyY-38,CX-142,bodyY+12+sway,CX-120,bodyY+76+sway,34);
+   ctx.fillStyle='rgba(15,23,42,.14)';
+   ctx.beginPath();ctx.ellipse(CX,bodyY-72,62,14,0,0,Math.PI*2);ctx.fill();
    /* neck */
    ctx.fillStyle='#cbd5e1';rr(CX-24,headY+74,48,34,12);ctx.fill();
    ctx.fillStyle='#94a3b8';rr(CX-24,headY+88,48,7,3.5);ctx.fill();
@@ -1299,6 +1323,11 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
    ctx.strokeStyle='rgba(148,163,184,.55)';ctx.lineWidth=2.5;ctx.stroke();
    /* shell seam + highlight */
+   ctx.save();rr(-104,-96,208,188,84);ctx.clip();
+   var hsh=ctx.createLinearGradient(-104,0,104,0);
+   hsh.addColorStop(0,'rgba(255,255,255,.5)');hsh.addColorStop(.4,'rgba(255,255,255,0)');
+   hsh.addColorStop(.82,'rgba(100,140,180,.08)');hsh.addColorStop(1,'rgba(71,105,150,.26)');
+   ctx.fillStyle=hsh;ctx.fillRect(-104,-96,208,188);ctx.restore();
    ctx.strokeStyle='rgba(148,163,184,.35)';ctx.lineWidth=2;
    ctx.beginPath();ctx.arc(0,-6,88,Math.PI*1.12,Math.PI*1.62);ctx.stroke();
    ctx.fillStyle='rgba(255,255,255,.75)';
