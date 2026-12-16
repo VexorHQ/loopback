@@ -1,0 +1,477 @@
+{
+ "ts": "2026-12-16T16:35:06.533773+00:00",
+ "change": "generic symptom alias index added to playbooks.md, re-uploaded to Meko (4 chunks, COMPLETED); eval24 treated as tuned set per JarvisAI, holdout12 written after alias change",
+ "frozen24_before": "17/24",
+ "frozen24": {
+  "n": 24,
+  "correct": 23,
+  "cases": [
+   {
+    "query": "people keep getting sent back to the login screen after SAML",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.7999425641580455,
+    "correct": true
+   },
+   {
+    "query": "sign in succeeds then immediately asks to sign in again Acme 4",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.8596512236288816,
+    "correct": true
+   },
+   {
+    "query": "identity provider redirect loop workspace users cannot get in",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.9386095443857517,
+    "correct": true
+   },
+   {
+    "query": "SSO bounce loop clock skew certificate issue",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.9664551759522592,
+    "correct": true
+   },
+   {
+    "query": "federated login cycles forever private window test",
+    "expected": "PB-SSO",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "SAML assertion accepted but session never sticks",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.820388709437098,
+    "correct": true
+   },
+   {
+    "query": "login page refresh loop after IdP authentication",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.9863259012954126,
+    "correct": true
+   },
+   {
+    "query": "huge report download never completes 80000 rows",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.6529942838696735,
+    "correct": true
+   },
+   {
+    "query": "spreadsheet export hangs on large dataset",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.9902723878452132,
+    "correct": true
+   },
+   {
+    "query": "CSV generation times out for big accounts",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.9931024949053389,
+    "correct": true
+   },
+   {
+    "query": "report file stuck preparing over fifty thousand lines",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.5290777275700297,
+    "correct": true
+   },
+   {
+    "query": "bulk data download fails signed link needed",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.9842154759654482,
+    "correct": true
+   },
+   {
+    "query": "export job pending forever Acme Reports",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.8939631292284675,
+    "correct": true
+   },
+   {
+    "query": "large table export split into chunks",
+    "expected": "PB-EXPORT",
+    "got": "PB-EXPORT",
+    "rerank": 0.9918212392171242,
+    "correct": true
+   },
+   {
+    "query": "invoice webhook delivered twice duplicate billing",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.9994150569042317,
+    "correct": true
+   },
+   {
+    "query": "payment notifications retrying and creating copies",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.3539404621495228,
+    "correct": true
+   },
+   {
+    "query": "webhook idempotency duplicate invoice Acme Billing",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.9995863569485307,
+    "correct": true
+   },
+   {
+    "query": "billing events replayed multiple times",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.9576298393560811,
+    "correct": true
+   },
+   {
+    "query": "retried webhook made second invoice",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.9811530844335514,
+    "correct": true
+   },
+   {
+    "query": "invoice event handler not deduplicating retries",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.9975995300788146,
+    "correct": true
+   },
+   {
+    "query": "office printer toner replacement schedule",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   },
+   {
+    "query": "best coffee beans for espresso",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   },
+   {
+    "query": "weather forecast tomorrow Jakarta",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   },
+   {
+    "query": "how to change bicycle tire",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   }
+  ]
+ },
+ "holdout12": {
+  "n": 12,
+  "correct": 6,
+  "cases": [
+   {
+    "query": "staff authenticate with company credentials then land back at sign-in",
+    "expected": "PB-SSO",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "Okta handoff repeats and nobody reaches the dashboard",
+    "expected": "PB-SSO",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "after entering password via corporate identity system page reloads to start",
+    "expected": "PB-SSO",
+    "got": "PB-SSO",
+    "rerank": 0.00026559063763096984,
+    "correct": true
+   },
+   {
+    "query": "monthly data pull for finance never becomes downloadable",
+    "expected": "PB-EXPORT",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "extracting a year of transactions stalls halfway",
+    "expected": "PB-EXPORT",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "analytics file creation spins for hours on big workspace",
+    "expected": "PB-EXPORT",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "same payment event produced two bills in our system",
+    "expected": "PB-WEBHOOK",
+    "got": "NONE",
+    "rerank": null,
+    "correct": false
+   },
+   {
+    "query": "callback retries are double charging customer invoices",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.8591118264451626,
+    "correct": true
+   },
+   {
+    "query": "billing notification arrived repeatedly creating extra records",
+    "expected": "PB-WEBHOOK",
+    "got": "PB-WEBHOOK",
+    "rerank": 0.017051997593445486,
+    "correct": true
+   },
+   {
+    "query": "how to reset office wifi router",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   },
+   {
+    "query": "best time to visit Bali",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   },
+   {
+    "query": "recipe for banana bread",
+    "expected": "NONE",
+    "got": "NONE",
+    "rerank": null,
+    "correct": true
+   }
+  ]
+ },
+ "holdout2": {
+  "ts": "2026-12-16T16:36:05.388669+00:00",
+  "method": "holdout2 fresh paraphrases; raw Meko context_search vs intake query-expansion (domain vocabulary) then Meko",
+  "raw": {
+   "n": 12,
+   "correct": 9,
+   "cases": [
+    {
+     "query": "employees verify identity then get kicked back to start screen",
+     "expanded_query": "employees verify identity then get kicked back to start screen",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "corporate login keeps restarting before app opens",
+     "expanded_query": "corporate login keeps restarting before app opens",
+     "expected": "PB-SSO",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "single sign on returns people to beginning",
+     "expanded_query": "single sign on returns people to beginning",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.003908892799000814,
+     "correct": true
+    },
+    {
+     "query": "pulling last quarter numbers into a file takes forever",
+     "expanded_query": "pulling last quarter numbers into a file takes forever",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "generating spreadsheet for audit never finishes",
+     "expanded_query": "generating spreadsheet for audit never finishes",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.010933619455589287,
+     "correct": true
+    },
+    {
+     "query": "download of customer records keeps timing out",
+     "expanded_query": "download of customer records keeps timing out",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.0003997830343152827,
+     "correct": true
+    },
+    {
+     "query": "payment callback created duplicate charge records",
+     "expanded_query": "payment callback created duplicate charge records",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9746075976084926,
+     "correct": true
+    },
+    {
+     "query": "invoice notifications keep arriving and duplicating",
+     "expanded_query": "invoice notifications keep arriving and duplicating",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.07323184510582012,
+     "correct": true
+    },
+    {
+     "query": "retried billing hook made extra invoice",
+     "expanded_query": "retried billing hook made extra invoice",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.32423415830277547,
+     "correct": true
+    },
+    {
+     "query": "how to descale espresso machine",
+     "expanded_query": "how to descale espresso machine",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "train schedule to Bandung",
+     "expanded_query": "train schedule to Bandung",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "yoga poses for beginners",
+     "expanded_query": "yoga poses for beginners",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  },
+  "expanded": {
+   "n": 12,
+   "correct": 10,
+   "cases": [
+    {
+     "query": "employees verify identity then get kicked back to start screen",
+     "expanded_query": "employees verify identity then get kicked back to start screen SSO SAML login loops back to sign-in redirect loop IdP session",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9814992043132306,
+     "correct": true
+    },
+    {
+     "query": "corporate login keeps restarting before app opens",
+     "expanded_query": "corporate login keeps restarting before app opens SSO SAML login loops back to sign-in redirect loop IdP session",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9893835862999699,
+     "correct": true
+    },
+    {
+     "query": "single sign on returns people to beginning",
+     "expanded_query": "single sign on returns people to beginning SSO SAML login loops back to sign-in redirect loop IdP session",
+     "expected": "PB-SSO",
+     "got": "PB-SSO",
+     "rerank": 0.9978096568375922,
+     "correct": true
+    },
+    {
+     "query": "pulling last quarter numbers into a file takes forever",
+     "expanded_query": "pulling last quarter numbers into a file takes forever",
+     "expected": "PB-EXPORT",
+     "got": "NONE",
+     "rerank": null,
+     "correct": false
+    },
+    {
+     "query": "generating spreadsheet for audit never finishes",
+     "expanded_query": "generating spreadsheet for audit never finishes CSV export times out over 50k rows chunked signed download link",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.9989355034098932,
+     "correct": true
+    },
+    {
+     "query": "download of customer records keeps timing out",
+     "expanded_query": "download of customer records keeps timing out CSV export times out over 50k rows chunked signed download link",
+     "expected": "PB-EXPORT",
+     "got": "PB-EXPORT",
+     "rerank": 0.9987421749447166,
+     "correct": true
+    },
+    {
+     "query": "payment callback created duplicate charge records",
+     "expanded_query": "payment callback created duplicate charge records CSV export times out over 50k rows chunked signed download link webhook retries duplicate invoices idempotency key",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-EXPORT",
+     "rerank": 0.9925373082940572,
+     "correct": false
+    },
+    {
+     "query": "invoice notifications keep arriving and duplicating",
+     "expanded_query": "invoice notifications keep arriving and duplicating webhook retries duplicate invoices idempotency key",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9973376291260871,
+     "correct": true
+    },
+    {
+     "query": "retried billing hook made extra invoice",
+     "expanded_query": "retried billing hook made extra invoice webhook retries duplicate invoices idempotency key",
+     "expected": "PB-WEBHOOK",
+     "got": "PB-WEBHOOK",
+     "rerank": 0.9950960697753637,
+     "correct": true
+    },
+    {
+     "query": "how to descale espresso machine",
+     "expanded_query": "how to descale espresso machine",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "train schedule to Bandung",
+     "expanded_query": "train schedule to Bandung",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    },
+    {
+     "query": "yoga poses for beginners",
+     "expanded_query": "yoga poses for beginners",
+     "expected": "NONE",
+     "got": "NONE",
+     "rerank": null,
+     "correct": true
+    }
+   ]
+  }
+ }
+}

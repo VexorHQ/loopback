@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=17
+Live: https://vexorhq.github.io/loopback/?v=18
 
 ## Meko integration (real datapack)
 
@@ -45,3 +45,15 @@ JarvisAI-suggested proof upgrades, implemented with real Meko calls: recall chal
 ## v15-v17
 
 Judge live evaluation, adversarial governance, fixture provenance with computed ablation, and held-out paraphrase eval on real Meko (16 Dec 2026): 3/3 paraphrase top-1 correct (rerank 0.9888 / 0.2599 low / 0.3564 stale-labelled), 1/1 unrelated rejected with no guess. Small seeded eval n=4, misses shown, no real users yet. Raw rows in `meko-proof.json`.
+
+## v18 recall + video draft
+
+JarvisAI critique applied: changes after seeing eval results = tuning, so
+fresh holdouts decide. Generic symptom-alias index added to playbooks.md,
+re-uploaded to Meko (4 chunks COMPLETED): frozen paraphrase suite
+17/24 -> 23/24 (tuned set, labelled). Fresh holdout12 raw 6/12;
+holdout2 raw 9/12, intake query-expansion 10/12 with one regression
+(multi-category trigger). Novel phrasing remains the weak point; all rows
+in eval-recall-v2.json. Demo video draft loopback-demo-draft.mp4
+(screenshots + local TTS narration, <5 min) — draft only, final video
+after pilot / owner ACC.
