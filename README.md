@@ -37,3 +37,7 @@ Dark command center, agent reply draft, command palette, audit pack,
 loop lab (replay/fork/rollback/scenarios), memory lifecycle
 (private -> verified -> shared -> retired), persistent evidence ledger,
 judge view, teal identity.
+
+## v14 proof lab
+
+JarvisAI-suggested proof upgrades, implemented with real Meko calls: recall challenge (SSO rerank 0.9997, export 0.9999, absent question returns empty KB + “do not guess”), source receipts with sync timestamp in `meko-proof.json`, contradiction handling (v3 supersedes v2, history retained), and forget-and-verify on local seeded state. Still seeded data, no real users yet.

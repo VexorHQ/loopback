@@ -1,1 +1,57 @@
-{"collective_memories":2,"context_search_proof":{"match_type":"hybrid","query":"SSO login loops back to sign-in SAML Acme Cloud","rerank_score":0.9997,"top_hit":"PB-SSO — Clear stale IdP session + rotate SAML cert"},"datapack":"Loopback","datapack_id":"6475d21c-e86e-4dd4-8817-36b0ac4cb123","grant":"owner","knowledge_chunks":6,"knowledge_chunks_indexed":4,"knowledge_file":"playbooks.md","note":"Seeded demo playbooks stored in the real Meko datapack. The browser reads this synced proof snapshot; live Meko calls run server-side with the API key, never in the browser.","private_memories":1,"promoted_memory_ids":["a3d519da-7cf5-49d3-af75-458c7a91caa1","a2b9947a-7e56-4899-8b3b-920aae03763b"],"synced_at":"2026-12-16T15:52:00Z"}
+{
+  "collective_memories": 2,
+  "context_search_proof": {
+    "match_type": "hybrid",
+    "query": "SSO login loops back to sign-in SAML Acme Cloud",
+    "rerank_score": 0.9997,
+    "top_hit": "PB-SSO \u2014 Clear stale IdP session + rotate SAML cert"
+  },
+  "datapack": "Loopback",
+  "datapack_id": "6475d21c-e86e-4dd4-8817-36b0ac4cb123",
+  "grant": "owner",
+  "knowledge_chunks": 6,
+  "knowledge_chunks_indexed": 4,
+  "knowledge_file": "playbooks.md",
+  "note": "Seeded demo playbooks stored in the real Meko datapack. The browser reads this synced proof snapshot; live Meko calls run server-side with the API key, never in the browser.",
+  "private_memories": 1,
+  "promoted_memory_ids": [
+    "a3d519da-7cf5-49d3-af75-458c7a91caa1",
+    "a2b9947a-7e56-4899-8b3b-920aae03763b"
+  ],
+  "synced_at": "2026-12-16T16:13:00Z",
+  "recall_challenge": [
+    {
+      "query": "SSO login loops back to sign-in SAML Acme Cloud",
+      "expected": "PB-SSO",
+      "got": "PB-SSO \u2014 Clear stale IdP session + rotate SAML cert",
+      "rerank_score": 0.9997,
+      "match_type": "hybrid",
+      "pass": true,
+      "source_receipt": "Source case C-0971 \u00b7 playbooks.md chunk \u00b7 synced 2026-12-16T16:13Z"
+    },
+    {
+      "query": "CSV export times out over 50k rows signed download link",
+      "expected": "PB-EXPORT",
+      "got": "PB-EXPORT \u2014 Chunked export with signed download link",
+      "rerank_score": 0.9999,
+      "match_type": "hybrid",
+      "pass": true,
+      "source_receipt": "Source case C-0910 \u00b7 playbooks.md chunk \u00b7 synced 2026-12-16T16:13Z"
+    },
+    {
+      "query": "How do I reset the quantum flux capacitor on Mars billing?",
+      "expected": "ABSENT \u2014 decline to guess",
+      "got": "Knowledge base empty \u00b7 match_quality low \u00b7 Meko hint: do not guess",
+      "rerank_score": null,
+      "match_type": "none",
+      "pass": true,
+      "source_receipt": "Real context_search against Loopback datapack \u00b7 synced 2026-12-16T16:13Z"
+    }
+  ],
+  "contradiction": {
+    "fact": "SSO playbook scope",
+    "old": "v2 scope narrowed to 4.x (superseded)",
+    "new": "v3 re-verified after cert rotation \u2014 wins",
+    "history_retained": true
+  }
+}
