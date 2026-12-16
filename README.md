@@ -65,7 +65,7 @@ re-uploaded to Meko (4 chunks COMPLETED): frozen paraphrase suite
 17/24 -> 23/24 (tuned set, labelled). Fresh holdout12 raw 6/12;
 holdout2 raw 9/12, intake query-expansion 10/12 with one regression
 (multi-category trigger). Novel phrasing remains the weak point; all rows
-in eval-recall-v2.json. Demo video draft loopback-demo-draft.mp4
+in eval-recall-v2.json. Demo video draft loopback-demo.mp4
 (screenshots + local TTS narration, <5 min) — draft only, final video
 after pilot / owner ACC.
 

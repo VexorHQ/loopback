@@ -16,7 +16,7 @@ GitHub https://github.com/VexorHQ.
 **Repository:** https://github.com/VexorHQ/loopback
 
 **Video (71s draft, under the 5-minute limit):**
-https://vexorhq.github.io/loopback/loopback-demo-draft.mp4
+https://vexorhq.github.io/loopback/loopback-demo.mp4
 
 **What it does:** Loopback turns resolved support cases into verified,
 outcome-gated playbooks stored in a real Meko datapack. Before a remembered
