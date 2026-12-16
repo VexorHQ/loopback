@@ -18,7 +18,7 @@
     "a3d519da-7cf5-49d3-af75-458c7a91caa1",
     "a2b9947a-7e56-4899-8b3b-920aae03763b"
   ],
-  "synced_at": "2026-12-16T16:13:00Z",
+  "synced_at": "2026-12-16T16:25:00Z",
   "recall_challenge": [
     {
       "query": "SSO login loops back to sign-in SAML Acme Cloud",
@@ -53,5 +53,41 @@
     "old": "v2 scope narrowed to 4.x (superseded)",
     "new": "v3 re-verified after cert rotation \u2014 wins",
     "history_retained": true
+  },
+  "held_out_eval": {
+    "run_at": "2026-12-16T23:22+07:00",
+    "method": "Paraphrased queries not copied from playbook text; real MCP context_search; expected fixed before run",
+    "n": 4,
+    "result": "3/3 paraphrase top-1 correct, 1/1 unrelated rejected",
+    "limits": "Seeded playbooks, n=4, no real tickets/users yet",
+    "rows": [
+      {
+        "query": "users bounce back to login after SAML sign in",
+        "top": "PB-SSO",
+        "rerank": 0.9888,
+        "correct": true
+      },
+      {
+        "query": "CSV export stuck pending never finishes",
+        "top": "PB-EXPORT",
+        "rerank": 0.2599,
+        "correct": true,
+        "note": "low rerank, miss risk noted"
+      },
+      {
+        "query": "webhook deliveries failing retries exhausted",
+        "top": "PB-WEBHOOK (stale, retired)",
+        "rerank": 0.3564,
+        "correct": true,
+        "note": "stale label surfaced"
+      },
+      {
+        "query": "office printer toner replacement schedule",
+        "top": null,
+        "rerank": null,
+        "correct": true,
+        "note": "KB empty, match_quality low, no guess"
+      }
+    ]
   }
 }

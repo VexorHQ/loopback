@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=13
+Live: https://vexorhq.github.io/loopback/?v=17
 
 ## Meko integration (real datapack)
 
@@ -41,3 +41,7 @@ judge view, teal identity.
 ## v14 proof lab
 
 JarvisAI-suggested proof upgrades, implemented with real Meko calls: recall challenge (SSO rerank 0.9997, export 0.9999, absent question returns empty KB + “do not guess”), source receipts with sync timestamp in `meko-proof.json`, contradiction handling (v3 supersedes v2, history retained), and forget-and-verify on local seeded state. Still seeded data, no real users yet.
+
+## v15-v17
+
+Judge live evaluation, adversarial governance, fixture provenance with computed ablation, and held-out paraphrase eval on real Meko (16 Dec 2026): 3/3 paraphrase top-1 correct (rerank 0.9888 / 0.2599 low / 0.3564 stale-labelled), 1/1 unrelated rejected with no guess. Small seeded eval n=4, misses shown, no real users yet. Raw rows in `meko-proof.json`.
