@@ -603,16 +603,90 @@ button:active{transform:scale(.965)}
  .casebtn:hover,.primary:hover,.secondary:hover{transform:none}
  #agent3d{filter:none}
 }
+
+/* v42 sidebar upgrade + decision-trace symmetry animation */
+.rail{gap:8px}
+.rail .brand{margin-bottom:2px}
+.rail nav button{width:100%;gap:12px;padding:0 12px}
+.rail nav button .navtxt{flex:1;min-width:0}
+.rail nav button .navtxt b{display:block;font-size:14.5px;line-height:1.15}
+.rail nav button .navtxt small{display:block;color:#8496b0;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail nav button.on .navtxt small{color:#5b6b82}
+.navbadge{flex:none;min-width:26px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.09);color:#c9d6e8;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rail nav button.on .navbadge{background:#e6f7f3;color:#0f766e}
+.rail .proofnavside{display:flex;flex-direction:column;gap:4px}
+.rail .proofnavside button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:#aebdd2;font-weight:650;text-align:left;transition:background .18s,color .18s,transform .18s var(--ease-out)}
+.rail .proofnavside button svg{flex:none;opacity:.85}
+@media(hover:hover) and (pointer:fine){.rail .proofnavside button:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(2px)}}
+.railstatus{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045);font-size:12.5px;color:#aebdd2;font-weight:650}
+.railstatus b{color:#eef4fb}
+.railstatus .dot{flex:none}
+.collapsebtn{display:none}
+@media(min-width:901px){
+ .rail .brand{padding-right:50px}
+ .collapsebtn{display:grid;place-items:center;position:absolute;top:22px;right:12px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.06);color:#dbe6f2}
+ .collapsebtn svg{transition:transform .3s var(--ease-out)}
+ .shell{transition:grid-template-columns .32s var(--ease-out)}
+ body.railmini .shell{grid-template-columns:76px minmax(0,1fr)}
+ body.railmini .rail{padding-left:12px;padding-right:12px}
+ body.railmini .brand{justify-content:center;padding-right:0}
+ body.railmini .brand>span:last-child,body.railmini .navlabel,body.railmini .navtxt,body.railmini .navbadge,body.railmini .railstatus span,body.railmini .railfoot span,body.railmini .railfoot .resetbtn{display:none}
+ body.railmini .rail nav button,body.railmini .rail .proofnavside button{justify-content:center;padding:0}
+ body.railmini .railstatus{justify-content:center;padding:11px 0}
+ body.railmini .railfoot{text-align:center;padding:12px 4px}
+ body.railmini .railfoot b{font-size:17px}
+ body.railmini .collapsebtn{position:static;margin:0 auto 4px}
+ body.railmini .collapsebtn svg{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.shell,.collapsebtn svg,.rail .proofnavside button{transition:none}}
+
+/* decision trace: true bilateral symmetry, centre spine, mirrored entrance */
+.thread{--trace-gap:34px;padding-left:0;gap:14px;isolation:isolate}
+.thread::before{left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:linear-gradient(180deg,#5cc9b8,#99d9cf 55%,#c7d2fe);transform-origin:top;animation:traceDraw .9s var(--ease-out) both;opacity:1}
+.thread::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 5px rgba(20,184,166,.18);animation:tracePulse 2.4s var(--ease-in-out) infinite;z-index:1}
+@keyframes traceDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tracePulse{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.55}}
+.thread>div{width:calc(50% - var(--trace-gap));padding:13px 15px;border:1px solid #e2e8f2;border-radius:16px;background:#fbfcfe;animation:traceInL .55s var(--ease-out) both}
+.thread>div:nth-child(even){margin-left:calc(50% + var(--trace-gap));animation-name:traceInR}
+.thread>div:nth-child(odd){text-align:right}
+.thread>div:nth-child(2){animation-delay:.08s}.thread>div:nth-child(3){animation-delay:.16s}
+.thread>div:nth-child(4){animation-delay:.24s}.thread>div:nth-child(5){animation-delay:.32s}
+@keyframes traceInL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes traceInR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.thread>div::before{top:50%;width:13px;height:13px;margin-top:-6.5px;border:3px solid #0d9488;background:#fff;z-index:2;animation:iconPop .4s var(--ease-spring) both}
+.thread>div:nth-child(odd)::before{left:auto;right:calc(-1 * var(--trace-gap) - 6.5px)}
+.thread>div:nth-child(even)::before{left:calc(-1 * var(--trace-gap) - 6.5px)}
+.thread>div:nth-child(2)::before{animation-delay:.1s}.thread>div:nth-child(3)::before{animation-delay:.18s}
+.thread>div:nth-child(4)::before{animation-delay:.26s}.thread>div:nth-child(5)::before{animation-delay:.34s}
+.thread>div::after{content:"";position:absolute;top:50%;width:calc(var(--trace-gap) - 8px);height:1px;background:#b9e4db}
+.thread>div:nth-child(odd)::after{right:calc(-1 * var(--trace-gap) + 8px)}
+.thread>div:nth-child(even)::after{left:calc(-1 * var(--trace-gap) + 8px)}
+@media(max-width:640px){
+ .thread{padding-left:30px;gap:12px}
+ .thread::before{left:8px;margin-left:-1px}
+ .thread::after{left:8px;margin-left:-3.5px}
+ .thread>div,.thread>div:nth-child(even),.thread>div:nth-child(odd){width:100%;margin-left:0;text-align:left;animation-name:traceInR}
+ .thread>div::before,.thread>div:nth-child(odd)::before,.thread>div:nth-child(even)::before{left:-29px;right:auto}
+ .thread>div::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.thread::before,.thread::after,.thread>div,.thread>div::before{animation:none}}
 </style></head><body data-view="case">
 <div id="scrollprog" aria-hidden="true"></div><div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span><b>Loopback</b><small>Verified fixes, reused safely</small></span></div>
+ <button type="button" class="collapsebtn" id="collapsebtn" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar" onclick="toggleRail()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
  <div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Primary"></nav>
+ <div class="navlabel">PROOF</div><div class="proofnavside" aria-label="Proof shortcuts">
+ <button type="button" onclick="proofJump('evidence-room')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span class="navtxt">Evidence room</span></button>
+ <button type="button" onclick="proofJump('miss-replay')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6"/><path d="M4.5 11a8 8 0 1 1-1 5"/></svg><span class="navtxt">Miss replay</span></button>
+ <button type="button" onclick="proofJump('judge-proof')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span class="navtxt">Judge proof</span></button>
+ </div>
  <div class="spacer"></div>
+ <div class="railstatus" role="status"><span class="dot"></span><span><b>Meko live</b> · 2 shared / 1 private</span></div>
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v41 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v42 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="392" height="392" aria-hidden="true"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
@@ -664,7 +738,10 @@ fetch('meko-proof.json').then(r=>r.json()).then(d=>{window.MEKO=d;const el=docum
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
 function caseState(c){if(c.playbook.state==="Stale")return"Stale";return c.conds.every(x=>x[1])?"Verified":"Suggestion"}
 function gateReason(c){if(c.playbook.state==="Stale")return"Stale playbook — re-verify for this version before it can be approved.";if(!c.conds.every(x=>x[1]))return"Applicability conditions are not all met — this fix cannot be approved for this case.";return""}
-function nav(el){el.innerHTML=views.map(v=>`<button type="button" class="${view===v[0]?'on':''}"${view===v[0]?' aria-current="page"':''} onclick="go('${v[0]}')">${icons[v[0]]}${v[1]}</button>`).join("")}
+const navMeta={case:["Verified reuse",""],inbox:["Triage + intake",()=>cases.length],playbooks:["Promote / retire",()=>Object.keys(playbooks).length],benchmark:["Impact + ablation","n=20"]};
+function nav(el){el.innerHTML=views.map(v=>{const m=navMeta[v[0]];const badge=typeof m[1]==="function"?m[1]():m[1];return `<button type="button" class="${view===v[0]?'on':''}"${view===v[0]?' aria-current="page"':''} aria-label="${v[1]} — ${m[0]}" title="${v[1]} — ${m[0]}" onclick="go('${v[0]}')">${icons[v[0]]}<span class="navtxt"><b>${v[1]}</b><small>${m[0]}</small></span>${badge!==""?`<span class="navbadge" aria-hidden="true">${badge}</span>`:""}</button>`}).join("")}
+function toggleRail(){const mini=document.body.classList.toggle("railmini");const b=document.getElementById("collapsebtn");b.setAttribute("aria-expanded",String(!mini));b.setAttribute("aria-label",mini?"Expand sidebar":"Collapse sidebar");b.title=mini?"Expand sidebar":"Collapse sidebar";try{localStorage.setItem("loopback-railmini",mini?"1":"0")}catch{}}
+try{if(localStorage.getItem("loopback-railmini")==="1"&&innerWidth>900){document.body.classList.add("railmini");const b=document.getElementById("collapsebtn");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Expand sidebar");b.title="Expand sidebar"}}catch{}
 function go(v,keep){view=v;document.body.dataset.view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));const sec=document.getElementById("view-"+v);sec.classList.remove("viewswap");void sec.offsetWidth;sec.classList.add("viewswap");closeSidebar();if(v==="benchmark"){calcImpact()}if(!keep)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function openCase(id){cur=cases.find(c=>c.id===id);render();go("case")}
 function openSidebar(){document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.querySelector("main").inert=true;document.getElementById("closebtn").focus()}
@@ -723,7 +800,7 @@ ${gate&&!done?`<p class="gatenote">${gate}</p>`:""}
 ${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this case (${cur.outcome}). Reset the demo to replay it.</p>`:""}
 <div class="actions"><button type="button" class="primary" ${gate||done?"disabled":""} onclick="outcome(true)">Approve &amp; mark worked</button><button type="button" class="secondary" ${done?"disabled":""} onclick="outcome(false)">Reject / correct</button></div>
 <p><small>Risky actions wait for human approval. Rejecting lowers confidence visibly and flags the playbook for a lead.</small></p></div>
-<div class="card"><h2>Decision trace</h2><p class="sub">Every reuse leaves a thread an auditor can follow.</p>
+<div class="card" id="decision-trace"><h2>Decision trace</h2><p class="sub">Every reuse leaves a thread an auditor can follow.</p>
 <div class="thread">
 <div><b>Triage</b><span>${cur.id} classified · ${cur.product} ${cur.version} · risk ${cur.risk}</span></div>
 <div><b>Memory retrieved</b><span>Source case ${p.source} from the Loopback Meko datapack (context_search rerank 0.9997 on the SSO case)</span></div>

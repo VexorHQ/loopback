@@ -139,3 +139,5 @@ Procedural canvas 3D agent core in the hero (fibonacci-sphere nodes/edges, orbit
 
 ## v41 smooth + stylish motion
 Spring pointer physics on the 3D agent (velocity carried through re-targets, delta-time independent), breathing core, blinking eyes that follow the pointer, orbit satellites with trails, gentle float; pauses offscreen/hidden, static frame under reduced motion. Proof panel tilts gently toward the pointer (pointer-fine only). Nav marker, button lift/press, and view transitions use strong ease-out / spring-feel curves, transform/opacity only.
+
+- v42: sidebar upgrade (grouped Workspace/Proof, live badges, Meko status, collapsible icon rail persisted) + decision trace bilateral symmetry animation (centre spine draw, mirrored staggered cards, node pop; single rail on mobile, reduced-motion safe).
