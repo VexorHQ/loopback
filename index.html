@@ -501,7 +501,7 @@ video.demo{border-color:var(--line)}
 .gatenote{color:#b54708}
 @media(prefers-reduced-transparency:reduce){.topbar,.tourbar{background:var(--bg)}}
 
-.brand small{white-space:nowrap;font-size:11.5px}
+.brand small{white-space:normal;font-size:11px;line-height:1.25;display:block;max-width:118px}
 .grid>div:last-child>.card:first-child{border-top:1px solid var(--line)}
 @media(max-width:640px){.tablewrap table{min-width:0}td{padding:10px 5px;font-size:12.5px;overflow-wrap:break-word}th{padding:10px 3px;font-size:9.5px;letter-spacing:.03em;overflow-wrap:normal;word-break:keep-all}}
 
@@ -829,7 +829,7 @@ button:active{transform:scale(.965)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v50 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v51 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
  <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="524" height="600" aria-hidden="true" title="Loopback agent"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
@@ -888,7 +888,7 @@ function toggleRail(){const mini=document.body.classList.toggle("railmini");cons
 try{if(localStorage.getItem("loopback-railmini")==="1"&&innerWidth>900){document.body.classList.add("railmini");const b=document.getElementById("collapsebtn");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Expand sidebar");b.title="Expand sidebar"}}catch{}
 function go(v,keep){view=v;document.body.dataset.view=v;views.forEach(x=>document.getElementById("view-"+x[0]).classList.toggle("hidden",x[0]!==v));nav(document.getElementById("nav"));const sec=document.getElementById("view-"+v);sec.classList.remove("viewswap");void sec.offsetWidth;sec.classList.add("viewswap");closeSidebar();if(v==="benchmark"){calcImpact()}if(!keep)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function openCase(id){cur=cases.find(c=>c.id===id);render();go("case")}
-function openSidebar(){document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.querySelector("main").inert=true;document.getElementById("closebtn").focus()}
+function openSidebar(){if(document.getElementById("tourcard")?.classList.contains("on"))endTour();if(typeof closePalette==="function")closePalette();document.body.classList.add("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","true");document.querySelector("main").inert=true;document.getElementById("closebtn").focus()}
 function closeSidebar(){if(!document.body.classList.contains("navopen"))return;document.body.classList.remove("navopen");document.getElementById("menubtn").setAttribute("aria-expanded","false");document.querySelector("main").inert=false;if(innerWidth<=900)document.getElementById("menubtn").focus()}
 document.addEventListener("keydown",e=>{
  if(!document.body.classList.contains("navopen"))return;
@@ -1026,7 +1026,7 @@ const card=document.getElementById("tourcard");document.getElementById("tourstep
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const el=document.querySelector(st.target);if(el)setTimeout(()=>{el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(tourPlace,reduce?60:480)},80);
 if(!reduce)tourAuto=setTimeout(()=>tourStep(tourIdx+1),5200)}
 function proofJump(id){go("case",true);setTimeout(()=>document.getElementById(id)?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),80)}
-function runTour(){closePalette();document.getElementById("toast").style.display="none";tourStep(0);setTimeout(()=>document.getElementById("tournext").focus(),350)}
+function runTour(){closePalette();closeSidebar();document.getElementById("toast").style.display="none";tourStep(0);setTimeout(()=>document.getElementById("tournext").focus(),350)}
 function endTour(){clearTimeout(tourAuto);tourIdx=-1;document.getElementById("tourcard").classList.remove("on");document.getElementById("tourspot").classList.remove("on")}
 addEventListener("resize",()=>{if(tourIdx>=0)tourPlace()});
 addEventListener("scroll",()=>{if(tourIdx>=0)requestAnimationFrame(tourPlace)},{passive:true});
