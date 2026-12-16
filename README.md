@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=8
+Live: https://vexorhq.github.io/loopback/?v=9
 
 ## Meko integration (real datapack)
 
@@ -24,3 +24,9 @@ Seeded data, labelled honestly — not real customers. Benchmark: 20 seeded
 held-out cases, stateless vs plain RAG vs Loopback.
 
 ContextCon deadline 18 Jan 2027 14:59 WIB. Submit only after owner ACC.
+
+## v9
+
+Meko provenance panel, impact calculator (seeded rates, your inputs),
+ablation toggles (condition check / verified gate / retirement),
+rubric-labelled guided demo, reproducible benchmark export.
