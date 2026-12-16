@@ -565,6 +565,13 @@ video.demo{border-color:var(--line)}
 .pill{animation:iconPop .35s var(--ease-out) both}
 @media(prefers-reduced-motion:reduce){#scrollprog{display:none}.proofpanel::before,.activity::after,.conds .ic,.toast,.casebtn.on,.pill{animation:none}}
 @media(max-width:480px){.hero-actions .primary,.hero-actions .secondary{padding:0 14px;font-size:14.5px;white-space:normal;text-align:center}}
+
+/* v40 3D AI agent model — procedural canvas, no library */
+.hero-copy{position:relative;isolation:isolate}
+#agent3d{position:absolute;right:-6px;top:-34px;width:196px;height:196px;z-index:-1;opacity:.95;pointer-events:none}
+@media(max-width:900px){#agent3d{width:150px;height:150px;right:0;top:-26px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){#agent3d{opacity:.75}}
+html,body{overflow-x:clip}
 </style></head><body data-view="case">
 <div id="scrollprog" aria-hidden="true"></div><div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="iconbtn closebtn" id="closebtn" aria-label="Close sidebar" title="Close sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -574,9 +581,9 @@ video.demo{border-color:var(--line)}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v39 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v40 · Meko datapack live</span></div>
 <div class="activity" role="status" aria-label="Latest synced Meko proof events"><span class="pulse"></span><span id="activity-text"><b>Retrieved from Meko</b> · PB-SSO rerank 0.9997</span><span class="when">synced proof · 16 Dec 2026</span></div>
- <section class="hero"><div class="hero-copy">
+ <section class="hero"><div class="hero-copy"><canvas id="agent3d" width="392" height="392" aria-hidden="true"></canvas>
   <p class="eyebrow">SUPPORT MEMORY · MEKO</p>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p class="lede">Verified resolutions return in the next conversation, checked against scope and cause before reuse. Seeded cases, real Meko datapack.</p>
@@ -875,4 +882,61 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventList
 (function(){var bar=document.getElementById('scrollprog');if(!bar||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var tick=false;function upd(){var h=document.documentElement;var max=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
+</script><script>
+/* v40: 3D AI agent core — fibonacci sphere nodes + edges + orbit rings, pointer parallax */
+(function(){
+ var cv=document.getElementById('agent3d');if(!cv)return;
+ var ctx=cv.getContext('2d');var W=cv.width,H=cv.height,CX=W/2,CY=H/2,R=118;
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var pts=[],N=110,GA=Math.PI*(3-Math.sqrt(5));
+ for(var i=0;i<N;i++){var y=1-(i/(N-1))*2;var r=Math.sqrt(Math.max(0,1-y*y));var t=GA*i;pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+ var edges=[];
+ for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){var dx=pts[a][0]-pts[b][0],dy=pts[a][1]-pts[b][1],dz=pts[a][2]-pts[b][2];if(dx*dx+dy*dy+dz*dz<0.16)edges.push([a,b])}
+ var mx=0,my=0,tx=0,ty=0;
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5)*.7;ty=(e.clientY/innerHeight-.5)*.5},{passive:true});
+ }
+ function frame(now){
+   mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+   var ay=(reduce?0.6:now*0.00022)+mx, ax=0.42+my;
+   var cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+   ctx.clearRect(0,0,W,H);
+   var proj=pts.map(function(p){
+     var x=p[0]*cy+p[2]*sy, z=-p[0]*sy+p[2]*cy, y=p[1]*cx-z*sx; z=p[1]*sx+z*cx;
+     var sc=340/(340+z*R);return [CX+x*R*sc,CY+y*R*sc,z,sc];
+   });
+   /* orbit rings */
+   for(var ring=0;ring<2;ring++){
+     ctx.beginPath();
+     for(var k=0;k<=72;k++){var a=k/72*Math.PI*2;var rr=R*1.34;
+       var x=Math.cos(a)*rr, y=Math.sin(a)*rr*(ring?0.34:0.30), z=Math.sin(a)*rr*0.55;
+       var xr=x*Math.cos(ay*.6)-z*Math.sin(ay*.6), zr=x*Math.sin(ay*.6)+z*Math.cos(ay*.6);
+       var sc2=340/(340+zr);var px=CX+xr*sc2, py=CY+(y+(ring?-14:16))*sc2;
+       if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+     }
+     ctx.strokeStyle=ring?'rgba(99,102,241,.40)':'rgba(20,184,166,.45)';ctx.lineWidth=2;ctx.stroke();
+   }
+   /* edges */
+   ctx.lineWidth=1.1;
+   for(var e=0;e<edges.length;e++){var A=proj[edges[e][0]],B=proj[edges[e][1]];var depth=(A[2]+B[2])/2;
+     ctx.strokeStyle='rgba(13,148,136,'+(0.10+0.20*Math.max(0,depth)).toFixed(3)+')';
+     ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();}
+   /* core */
+   var g=ctx.createRadialGradient(CX-18,CY-22,6,CX,CY,64);
+   g.addColorStop(0,'rgba(94,234,212,.95)');g.addColorStop(.55,'rgba(20,184,166,.55)');g.addColorStop(1,'rgba(99,102,241,.08)');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,52,0,Math.PI*2);ctx.fill();
+   /* eyes */
+   ctx.fillStyle='rgba(255,255,255,.95)';
+   [-17,17].forEach(function(off){ctx.beginPath();ctx.arc(CX+off+mx*16,CY-6+my*12,5.2,0,Math.PI*2);ctx.fill()});
+   ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.lineCap='round';
+   ctx.beginPath();ctx.arc(CX+mx*16,CY+8+my*12,15,0.25*Math.PI,0.75*Math.PI);ctx.stroke();
+   /* nodes front last */
+   proj.slice().sort(function(p,q){return p[2]-q[2]}).forEach(function(p){
+     var front=p[2]>0;ctx.fillStyle=front?'rgba(13,148,136,.95)':'rgba(99,102,241,.45)';
+     ctx.beginPath();ctx.arc(p[0],p[1],(front?3.4:2.2)*p[3],0,Math.PI*2);ctx.fill();
+   });
+   if(!reduce)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();
 </script></body></html>

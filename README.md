@@ -133,3 +133,6 @@ Fresh light identity (cool canvas, white cards, teal-indigo accent, dark proof p
 
 ## v39 animation + effects detail
 Scroll reveal with stagger (MutationObserver re-applies after re-render), proof count-up, animated gradient headline, flowing hero arrows, scroll progress bar, proof-panel glow sweep, activity shimmer, icon/pill pop, toast slide, card spotlight hover, primary shine. Transform/opacity only, strong ease-out, hover gated to fine pointers, all movement off under prefers-reduced-motion. Verified 21/21 (320/390/1440 overflow 0, errors 0, tap targets, drawer, tour, palette, views, reduced motion) + proof.py 16/16.
+
+## v40 3D AI agent model
+Procedural canvas 3D agent core in the hero (fibonacci-sphere nodes/edges, orbit rings, glowing core with eyes, pointer parallax, no library). Static frame under prefers-reduced-motion. Verified 21/21, overflow 0 after clip fix.
