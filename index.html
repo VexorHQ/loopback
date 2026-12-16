@@ -192,6 +192,26 @@ tr.win td{background:#16224a}.bar{background:#22304a}
 .feed{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.9;color:#9fb0c7}
 .feed b{color:#2dd4bf}
 .scen{width:100%;text-align:left;margin-bottom:8px}
+
+/* v13 lifecycle + ledger + judge + mobile-native + teal identity */
+:root{--indigo:#0f766e;--indigo-d:#2dd4bf}
+.hero h1 em{color:#2dd4bf}.logo{background:#0f766e}.primary{background:#0f766e}.primary:hover{background:#115e59}
+.stat.hot{background:#0f766e}.menubtn{background:#0f766e}.casebtn.on{background:#0c2b28;border-color:#2dd4bf;box-shadow:inset 3px 0 #2dd4bf}
+.chip b{color:#5eead4}.thread::before{background-image:linear-gradient(#2dd4bf 55%,transparent 45%)}
+.thread div::before{border-color:#2dd4bf}.steps li::before{background:#0f766e}
+.lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.life{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0b1424;opacity:.5}
+.life b{display:block;font-size:14px}.life span{color:var(--slate);font-size:12px;font-weight:650}
+.life.done{opacity:1;border-color:#134e4a}.life.now{opacity:1;border-color:#2dd4bf;background:#0c2b28;box-shadow:0 0 0 1px #2dd4bf inset}
+.life.bad{opacity:1;border-color:#7f1d1d;background:#2a1215}
+.ledger{font-size:13.5px;display:grid;gap:0}.ledger div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1c2a44}
+.ledger div:last-child{border:0}.ledger span{color:var(--slate);white-space:nowrap;font-weight:650}
+body.judge .hero,body.judge .railfoot{display:none}
+body.judge main{max-width:980px}
+html,body{overscroll-behavior-y:none}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(hover:none){.casebtn:hover,.rail nav button:hover{transform:none}}
+@media(max-width:640px){.lifecycle{grid-template-columns:1fr 1fr}main{padding-bottom:calc(48px + env(safe-area-inset-bottom))}}
 </style></head><body>
 <div class="shell">
 <aside class="rail" id="sidebar" aria-label="Sidebar"><button type="button" class="closebtn" id="closebtn" aria-label="Close sidebar" onclick="closeSidebar()">×</button>
@@ -201,7 +221,7 @@ tr.win td{background:#16224a}.bar{background:#22304a}
  <div class="railfoot"><span>Held-out resolution</span><b>84%</b><span>vs 46% stateless · n=20 seeded</span><button type="button" class="resetbtn" onclick="resetDemo()">Reset demo</button></div>
 </aside>
 <main>
- <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v12 · Meko datapack live</span></div>
+ <div class="topbar"><button type="button" class="menubtn" id="menubtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span class="live"><span class="dot"></span>Memory online</span><span class="live">Seeded demo v13 · Meko datapack live</span></div>
  <section class="hero"><div>
   <h1>Never solve the same case <em>twice.</em></h1>
   <p>Bring the right resolution into the next conversation. Seeded demo data, labelled honestly.</p>
@@ -211,7 +231,7 @@ tr.win td{background:#16224a}.bar{background:#22304a}
   <div class="stat"><b>1</b><span>harmful / stale</span></div>
  </div></section>
  <div class="toast" id="toast" role="status" aria-live="polite"></div>
- <div class="tourbar"><button type="button" class="primary" onclick="runTour()">Run 60-second demo</button><button type="button" class="mini" onclick="openPalette()">⌘K Jump</button><button type="button" class="mini" onclick="go('inbox');setTimeout(()=>document.getElementById('new-title')?.focus(),80)">New case intake</button><span><small>Guided: verified reuse → near-miss blocked → stale retired → benchmark.</small></span></div>
+ <div class="tourbar"><button type="button" class="primary" onclick="runTour()">Run 60-second demo</button><button type="button" class="mini" onclick="openPalette()">⌘K Jump</button><button type="button" class="mini" onclick="toggleJudge()">Judge view</button><button type="button" class="mini" onclick="go('inbox');setTimeout(()=>document.getElementById('new-title')?.focus(),80)">New case intake</button><span><small>Guided: verified reuse → near-miss blocked → stale retired → benchmark.</small></span></div>
  <section id="view-case"></section>
  <section id="view-inbox" class="hidden"></section>
  <section id="view-playbooks" class="hidden"></section>
@@ -232,9 +252,11 @@ const SEED_CASES=[
 {id:"C-1044",title:"Export CSV times out over 50k rows",product:"Acme Reports",version:"2.8",repeat:true,risk:"High",match:88,pb:"export",conds:[["Rows over 50k",1],["Version 2.8 in scope",1],["No PII columns selected",1]]},
 {id:"C-1045",title:"Webhook retries duplicate invoices",product:"Acme Billing",version:"1.9",repeat:true,risk:"High",match:35,pb:"webhook",conds:[["Duplicate invoices seen",1],["Version 1.9 in scope 1.7",0]]}
 ];
-let playbooks,cases,cur,view="case",toastTimer=null;
-function seed(){playbooks=JSON.parse(JSON.stringify(SEED_PLAYBOOKS));cases=JSON.parse(JSON.stringify(SEED_CASES));cases.forEach(c=>c.playbook=playbooks[c.pb]);cur=cases[0]}
-seed();
+let playbooks,cases,cur,view="case",toastTimer=null,ledger=[],forkN=0;
+function seed(){playbooks=JSON.parse(JSON.stringify(SEED_PLAYBOOKS));cases=JSON.parse(JSON.stringify(SEED_CASES));cases.forEach(c=>c.playbook=playbooks[c.pb]);cur=cases[0];ledger=[]}
+function save(){try{localStorage.setItem("loopback-v13",JSON.stringify({playbooks,cases:cases.map(({playbook,...c})=>c),curId:cur.id,ledger}))}catch{}}
+function load(){try{const d=JSON.parse(localStorage.getItem("loopback-v13"));if(!d||!d.cases?.length)return;playbooks=d.playbooks;cases=d.cases;cases.forEach(c=>c.playbook=playbooks[c.pb]);cur=cases.find(c=>c.id===d.curId)||cases[0];ledger=d.ledger||[]}catch{}}
+seed();load();
 fetch('meko-proof.json').then(r=>r.json()).then(d=>{window.MEKO=d;const el=document.getElementById('meko-counts');if(el)el.innerHTML=`Shared <b>${d.collective_memories}</b> · KB chunks <b>${d.knowledge_chunks}</b>`}).catch(()=>{});
 const views=[["case","Case"],["inbox","Inbox"],["playbooks","Playbooks"],["benchmark","Benchmark"]];
 function caseState(c){if(c.playbook.state==="Stale")return"Stale";return c.conds.every(x=>x[1])?"Verified":"Suggestion"}
@@ -260,14 +282,14 @@ function outcome(worked){
  if(cur.outcome)return;
  const p=cur.playbook,before=p.conf;
  if(worked&&gateReason(cur))return;
- cur.outcome=worked?"worked":"rejected";
+ cur._prev={conf:before,successes:p.successes,state:p.state,flagged:p.flagged,fresh:p.fresh};cur.outcome=worked?"worked":"rejected";ledger.unshift([`${cur.id} ${worked?"approved — worked":"rejected / corrected"} · confidence ${before}% → ${Math.max(5,Math.min(98,before+(worked?4:-18)))}%`,"just now"]);
  p.conf=Math.max(5,Math.min(98,before+(worked?4:-18)));
  if(worked){p.successes++;p.fresh="Verified just now";if(p.successes>=2&&p.state==="Suggestion")p.state="Verified"}
  else{p.flagged=true;if(p.conf<50&&p.state==="Verified")p.state="Suggestion"}
- render();
+ save();render();
  toast(`Outcome recorded for ${cur.id}. Playbook confidence ${before}% → ${p.conf}%. Evidence updated — steps never silently rewritten.`);
 }
-function resetDemo(){seed();view="case";render();go("case");toast("Demo reset to the seeded cases.")}
+function resetDemo(){try{localStorage.removeItem("loopback-v13")}catch{}seed();view="case";render();go("case");toast("Demo reset to the seeded cases.")}
 function ring(p){const label=p>=80?"High match":p>=50?"Possible match":"Weak match";return `<div style="text-align:right;flex:none"><span class="pill ${p>=80?'verified':'suggestion'}">${label}</span><b style="display:block;font-size:22px;letter-spacing:-.02em;margin-top:6px">${p}% match</b><span style="font-size:11px;color:var(--slate);font-weight:700">APPLICABILITY</span></div>`}
 function render(){
 const p=cur.playbook,matched=cur.conds.filter(c=>c[1]).length,gate=gateReason(cur),done=!!cur.outcome,state=caseState(cur);
@@ -276,7 +298,7 @@ document.getElementById("view-case").innerHTML=`<div class="grid">
 <div>
 <div class="card"><div class="casehead"><div><span class="pill ${state.toLowerCase()}">${state}</span> <span class="pill risk">Risk ${cur.risk}</span>${p.flagged?' <span class="pill flagged">Flagged for lead</span>':''}
 <h2 style="margin-top:12px;font-size:23px">${cur.id}: ${cur.title}</h2>
-<div class="strip"><span class="chip">Meko datapack <b>Loopback</b></span><span class="chip" id="meko-counts">Shared <b>2</b> · KB chunks <b>6</b></span><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v3</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">Confidence <b>${p.conf}%</b></span><span class="chip">${p.fresh}</span></div></div>${ring(cur.match)}</div>
+<div class="strip"><span class="chip">Meko datapack <b>Loopback</b></span><span class="chip" id="meko-counts">Shared <b>2</b> · KB chunks <b>6</b></span><span class="chip">Meko stored <b>${p.source}</b></span><span class="chip">Retrieved <b>playbook v${p.version}</b></span><span class="chip">Scope <b>${p.scope}</b></span><span class="chip">Confidence <b>${p.conf}%</b></span><span class="chip">${p.fresh}</span></div></div>${ring(cur.match)}</div>
 <h3>Recommended fix</h3><p style="margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em">${p.title}</p>
 <p class="sub" style="margin-top:6px">${p.successes} successful outcome${p.successes===1?"":"s"} inside scope. “Verified” means ≥2 successful outcomes inside scope.</p>
 <h3>Applicability check · ${matched}/${cur.conds.length} matched</h3>
@@ -296,6 +318,7 @@ ${done?`<p class="gatenote" style="color:var(--slate)">Outcome recorded for this
 </div></div>
 <div class="card"><h2>Agent reply draft</h2><p class="sub">Generated from cited steps only. Blocked cases draft a safe holding reply instead of the wrong fix.</p><div class="replybox" id="reply-draft">${replyDraft()}</div><div class="actions"><button type="button" class="mini" onclick="copyReply()">Copy reply</button><button type="button" class="mini" onclick="exportAudit()">Export audit pack JSON</button></div></div>
 <div class="card"><h2>Loop lab</h2><p class="sub">Replay this case step by step, fork a scenario, or roll back an outcome. Seeded demo state only.</p><div class="labgrid"><div><h3>Live loop replay</h3><div id="replay"></div><div class="actions"><button type="button" class="mini" onclick="replayLoop()">Replay loop</button><button type="button" class="mini" onclick="forkCase()">Fork scenario</button><button type="button" class="mini" onclick="rollbackOutcome()">Rollback outcome</button></div></div><div><h3>Scenario lab</h3><button type="button" class="mini scen" onclick="scenario('repeat')">True repeat → verified reuse</button><button type="button" class="mini scen" onclick="scenario('near')">Near-miss → refuse wrong fix</button><button type="button" class="mini scen" onclick="scenario('stale')">Stale version → retire, do not apply</button><h3>Activity stream</h3><div class="feed" id="feed"><div><b>●</b> memory online · datapack Loopback</div><div><b>●</b> provenance synced · rerank 0.9997</div></div></div></div></div>
+<div class="card"><h2>Memory lifecycle</h2><p class="sub">Private memory earns promotion. Nothing is shared on first success, and stale scope retires instead of spreading.</p><div class="lifecycle">${lifecycle(p)}</div><h3>Evidence ledger</h3><div class="ledger">${ledger.length?ledger.slice(0,6).map(e=>`<div><b>${e[0]}</b><span>${e[1]}</span></div>`).join(""):'<div><b>No events yet this session</b><span>approve, reject or curate</span></div>'}</div><p><small>State persists on this device; Reset demo clears it. Seeded cases, real Meko datapack proof above.</small></p></div>
 <div class="card"><h2>Meko provenance</h2><p class="sub">Real datapack, synced proof snapshot. Browser never sees the API key; live Meko calls run server-side.</p><div class="prov"><div><b>Loopback</b><span>Datapack · owner grant</span></div><div><b>2 shared / 1 private</b><span>Collective vs private memory</span></div><div><b>6 chunks</b><span>playbooks.md indexed, COMPLETED</span></div><div><b>0.9997 rerank</b><span>context_search top hit PB-SSO</span></div></div><div class="timeline"><div><b>Stored</b><span>source case in Meko</span></div><div><b>Retrieved</b><span>context_search rerank 0.9997</span></div><div><b>Checked</b><span>applicability before approval</span></div><div><b>Updated</b><span>outcome feeds evidence</span></div></div><p><small>Validation: verified playbooks promoted to shared; stale PB-WEBHOOK stayed private. Synced 16 Dec 2026.</small></p></div>
 </div></div>`;
 document.getElementById("view-inbox").innerHTML=`<div class="card"><h2>Inbox</h2><p class="sub">Search seeded cases. Tap a case to open it.</p><label class="sr-only" for="case-search">Search cases</label><input id="case-search" type="search" placeholder="Search cases…" oninput="filterCases(this.value)"><form onsubmit="return intake(event)"><div class="formgrid"><div><label for="new-title"><small>New case title</small></label><input id="new-title" required maxlength="90" placeholder="e.g. SSO login loops again"></div><div><label for="new-product"><small>Product / version</small></label><select id="new-product"><option value="sso">Acme Cloud 4.2 · SAML</option><option value="export">Acme Reports 2.8</option><option value="webhook">Acme Billing 1.9</option></select></div></div><button type="submit" class="primary" style="min-height:48px">Triage against memory</button> <small>Triage checks applicability before proposing a fix.</small></form><div class="tablewrap"><table><tr><th scope="col">Case</th><th scope="col">Product</th><th scope="col">Risk</th><th scope="col">Playbook</th></tr>${cases.map(c=>`<tr class="row"><td><button type="button" class="rowbtn" onclick="openCase('${c.id}')"><b>${c.id}</b> ${c.title}</button></td><td>${c.product} ${c.version}</td><td>${c.risk}</td><td><span class="pill ${caseState(c).toLowerCase()}">${caseState(c)}</span> ${c.match}% match</td></tr>`).join("")}<tr class="emptyrow" id="no-cases" hidden><td colspan="4">No cases match your search.</td></tr></table></div></div>`;
@@ -311,8 +334,8 @@ nav(document.getElementById("nav"));
 }
 function filterCases(q){q=q.trim().toLowerCase();let shown=0;document.querySelectorAll("#view-inbox .row").forEach(r=>{const hit=r.textContent.toLowerCase().includes(q);r.style.display=hit?"":"none";if(hit)shown++});document.getElementById("no-cases").hidden=shown>0}
 
-function intake(e){e.preventDefault();const t=document.getElementById("new-title").value.trim();if(!t)return false;const kind=document.getElementById("new-product").value;const pb=playbooks[kind];const id="C-"+(1046+cases.length-4);const meta={sso:["Acme Cloud","4.2",92,[["Product matches Acme Cloud",1],["Version 4.2 in scope 4.x",1],["Symptom matches redirect loop",/loop|redirect|sso/i.test(t)?1:0],["IdP is SAML, not OIDC",1]]],export:["Acme Reports","2.8",88,[["Export timeout symptom",/export|csv|timeout/i.test(t)?1:0],["Version 2.8 in scope",1],["No PII columns selected",1]]],webhook:["Acme Billing","1.9",35,[["Duplicate invoices seen",/duplicate|webhook|invoice/i.test(t)?1:0],["Version 1.9 in scope 1.7",0]]] }[kind];const c={id,title:t,product:meta[0],version:meta[1],repeat:true,risk:kind==="sso"?"Medium":"High",match:meta[2],pb:kind,playbook:pb,conds:meta[3]};cases.unshift(c);cur=c;render();go("case");toast(`Triage complete for ${id}: memory checked before any fix was proposed.`);return false}
-function curate(id,act){const pb=playbooks[id];if(act==="retire"){pb.state="Stale";pb.fresh="Retired by lead just now";pb.history.unshift(`v${pb.version} · retired by lead`)}else{if(pb.successes>=2){pb.state="Verified";pb.fresh="Promoted by lead just now";pb.history.unshift(`v${pb.version} · promoted to shared`)}else{toast("Cannot promote yet: verified needs at least 2 successful outcomes in scope.");return}}render();toast(act==="retire"?"Playbook retired — it can no longer be approved.":"Playbook promoted to shared memory.")}
+function intake(e){e.preventDefault();const t=document.getElementById("new-title").value.trim().replace(/[<>&]/g,"");if(!t)return false;const kind=document.getElementById("new-product").value;const pb=playbooks[kind];const id="C-"+(1046+cases.length-4);const meta={sso:["Acme Cloud","4.2",92,[["Product matches Acme Cloud",1],["Version 4.2 in scope 4.x",1],["Symptom matches redirect loop",/loop|redirect|sso/i.test(t)?1:0],["IdP is SAML, not OIDC",1]]],export:["Acme Reports","2.8",88,[["Export timeout symptom",/export|csv|timeout/i.test(t)?1:0],["Version 2.8 in scope",1],["No PII columns selected",1]]],webhook:["Acme Billing","1.9",35,[["Duplicate invoices seen",/duplicate|webhook|invoice/i.test(t)?1:0],["Version 1.9 in scope 1.7",0]]] }[kind];const c={id,title:t,product:meta[0],version:meta[1],repeat:true,risk:kind==="sso"?"Medium":"High",match:meta[2],pb:kind,playbook:pb,conds:meta[3]};cases.unshift(c);cur=c;ledger.unshift([`${id} triaged against memory before any fix`,"just now"]);save();render();go("case");toast(`Triage complete for ${id}: memory checked before any fix was proposed.`);return false}
+function curate(id,act){const pb=playbooks[id];if(act==="retire"){pb.state="Stale";pb.fresh="Retired by lead just now";pb.history.unshift(`v${pb.version} · retired by lead`)}else{if(pb.successes>=2){pb.state="Verified";pb.fresh="Promoted by lead just now";pb.history.unshift(`v${pb.version} · promoted to shared`)}else{toast("Cannot promote yet: verified needs at least 2 successful outcomes in scope.");return}}ledger.unshift([`${pb.title} ${act==="retire"?"retired":"promoted to shared"}`,"just now"]);save();render();toast(act==="retire"?"Playbook retired — it can no longer be approved.":"Playbook promoted to shared memory.")}
 function exportReport(){const data={seeded:true,n:20,systems:{stateless:{success:46,minutes:18.2,tokens:4200,harmful:9},plainRag:{success:63,minutes:12.6,tokens:3100,harmful:6},loopback:{success:84,minutes:7.4,tokens:1900,harmful:1}},note:"Seeded held-out demo data, not real customers."};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="loopback-benchmark.json";a.click();URL.revokeObjectURL(a.href);toast("Benchmark JSON exported.")}
 async function copyTrace(){const p=cur.playbook;const txt=`Loopback trace ${cur.id}: ${cur.title} | source ${p.source} | scope ${p.scope} | conditions ${cur.conds.filter(c=>c[1]).length}/${cur.conds.length} | confidence ${p.conf}% | outcome ${cur.outcome||"pending"}`;try{await navigator.clipboard.writeText(txt);toast("Decision trace copied.")}catch{toast(txt)}}
 let tourTimers=[];
@@ -332,7 +355,10 @@ document.getElementById("palette").addEventListener("click",e=>{if(e.target.id==
 
 function feed(m){const f=document.getElementById('feed');if(f)f.insertAdjacentHTML('afterbegin',`<div><b>●</b> ${m}</div>`)}
 function replayLoop(){const p=cur.playbook;const steps=[`Triage ${cur.id} · ${cur.product} ${cur.version}`,`Retrieve source ${p.source} from Meko`,`Check ${cur.conds.filter(c=>c[1]).length}/${cur.conds.length} conditions`,`Gate: ${gateReason(cur)?'BLOCKED':'open for human approval'}`,`Outcome: ${cur.outcome||'pending'} · confidence ${p.conf}%`];const el=document.getElementById('replay');el.innerHTML=steps.map(x=>`<div class="replaystep">${x}</div>`).join('');steps.forEach((_,i)=>setTimeout(()=>{el.children[i].classList.add('on');feed(steps[i])},i*650))}
-function forkCase(){const c=JSON.parse(JSON.stringify(cur));c.id=cur.id+'-F';c.title=cur.title+' (fork)';delete c.outcome;c.playbook=cur.playbook;cases.unshift(c);cur=c;render();toast('Scenario forked. Original case untouched.')}
-function rollbackOutcome(){if(!cur.outcome){toast('No outcome to roll back on this case.');return}delete cur.outcome;render();toast('Outcome rolled back for '+cur.id+'. Playbook evidence kept for audit.')}
+function forkCase(){const c=JSON.parse(JSON.stringify(cur));c.id=cur.id+'-F'+(++forkN);c.title=cur.title+' (fork)';delete c.outcome;c.playbook=cur.playbook;cases.unshift(c);cur=c;render();toast('Scenario forked. Original case untouched.')}
+function rollbackOutcome(){if(!cur.outcome){toast('No outcome to roll back on this case.');return}const p=cur.playbook;if(cur._prev)Object.assign(p,cur._prev);ledger.unshift([cur.id+' outcome rolled back · confidence restored to '+p.conf+'%','just now']);delete cur.outcome;delete cur._prev;save();render();toast('Outcome rolled back for '+cur.id+'. Confidence restored; ledger keeps the audit trail.')}
 function scenario(k){const id={repeat:'C-1042',near:'C-1043',stale:'C-1045'}[k];cur=cases.find(c=>c.id===id)||cur;render();go('case');setTimeout(replayLoop,150)}
+
+function lifecycle(p){const stale=p.state==="Stale";const stages=[["Private","one agent, unproven",p.successes<2&&!stale,p.successes>=1||stale],["Verified","\u22652 outcomes in scope",p.successes>=2&&!stale,p.successes>=2],["Shared","collective Meko memory",p.state==="Verified"&&!stale,p.state==="Verified"],["Retired","stale scope, blocked",stale,stale]];return stages.map(x=>`<div class="life ${x[2]?(x[0]==="Retired"?"bad":"now"):x[3]?"done":""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+function toggleJudge(){document.body.classList.toggle("judge");toast(document.body.classList.contains("judge")?"Judge view: hero hidden. Rubric path — Meko provenance, gate, lifecycle, benchmark.":"Judge view off.")}
 </script></body></html>

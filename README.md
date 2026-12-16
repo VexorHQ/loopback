@@ -3,7 +3,7 @@
 Support agents that never solve it twice. Resolved cases become verified,
 outcome-gated playbooks; applicability conditions are checked before reuse.
 
-Live: https://vexorhq.github.io/loopback/?v=9
+Live: https://vexorhq.github.io/loopback/?v=13
 
 ## Meko integration (real datapack)
 
@@ -30,3 +30,10 @@ ContextCon deadline 18 Jan 2027 14:59 WIB. Submit only after owner ACC.
 Meko provenance panel, impact calculator (seeded rates, your inputs),
 ablation toggles (condition check / verified gate / retirement),
 rubric-labelled guided demo, reproducible benchmark export.
+
+## v10-v13
+
+Dark command center, agent reply draft, command palette, audit pack,
+loop lab (replay/fork/rollback/scenarios), memory lifecycle
+(private -> verified -> shared -> retired), persistent evidence ledger,
+judge view, teal identity.
