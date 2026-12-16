@@ -1,6 +1,6 @@
 # Loopback proof report
 
-Generated 2026-12-16T18:32:08+00:00 by `python3 proof.py` (stdlib only, no key, no network).
+Generated 2026-12-16T18:34:21+00:00 by `python3 proof.py` (stdlib only, no key, no network).
 Input hashes: meko-proof.json `31c226bbb4343300` · eval-recall-v2.json `9551611e4943bda7` · eval-generalization-v26.json `01f7cf33f61e0707`
 
 Seeded demo data in a real Meko datapack. No pilot users claimed.

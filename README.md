@@ -136,3 +136,6 @@ Scroll reveal with stagger (MutationObserver re-applies after re-render), proof 
 
 ## v40 3D AI agent model
 Procedural canvas 3D agent core in the hero (fibonacci-sphere nodes/edges, orbit rings, glowing core with eyes, pointer parallax, no library). Static frame under prefers-reduced-motion. Verified 21/21, overflow 0 after clip fix.
+
+## v41 smooth + stylish motion
+Spring pointer physics on the 3D agent (velocity carried through re-targets, delta-time independent), breathing core, blinking eyes that follow the pointer, orbit satellites with trails, gentle float; pauses offscreen/hidden, static frame under reduced motion. Proof panel tilts gently toward the pointer (pointer-fine only). Nav marker, button lift/press, and view transitions use strong ease-out / spring-feel curves, transform/opacity only.
